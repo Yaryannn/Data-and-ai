@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JPMC Data and AI roadmap</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eaf1f1);--soft:light-dark(#4b5558,#a9b8ba);--rule:light-dark(#d5dcdd,#2a3a3d);--teal:light-dark(#0b5d63,#8fd0d3);--band:light-dark(#0b5d63,#0a3d42);--wash:light-dark(#eef5f5,#142123);--hot:light-dark(#c23a17,#ff9270);
+--p1:light-dark(#e1efef,#15292b);--p2:light-dark(#bddadb,#1d4144);--p3:light-dark(#8fc0c2,#2a5f63);--p4:light-dark(#2c757b,#69b3b7);--p5:light-dark(#0b4a4f,#b5e2e4);--on1:light-dark(#14161a,#eaf1f1);--on2:light-dark(#fff,#0d1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}h3{font-size:21px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--teal);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.scroll{overflow-x:auto}.small{font-size:14px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule)}th{font-size:14px;font-weight:600;color:var(--soft)}td:first-child{font-weight:600}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";color:var(--soft);font-weight:400}.stack td:first-child{font-size:17px}.stack td:first-child::before{content:""}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wash{background:var(--wash)}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff}.top .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.top p{margin:12px 0 0;color:#dcebec}.top a{color:#fff}
+.meter{height:10px;background:#ffffff33;border-radius:5px;overflow:hidden;margin:8px 0 14px}.meter i{display:block;height:100%;width:0;background:#fff}
+.nums{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#dcebec}.nums b{color:#fff;font-size:18px;font-variant-numeric:tabular-nums}
+#save{margin-top:12px;font-size:14px;color:#dcebec}#turnon{display:inline-block;padding:8px 0;font-size:15px}#turnon[hidden]{display:none}#save.bad{color:#14161a;background:#ffd9cc;padding:8px 12px;border-radius:6px}
+.links{display:flex;gap:8px 22px;border-bottom:1px solid var(--rule);padding:4px max(5vw,16px)}.links a{flex:none;padding:12px 0;text-decoration:none;font-weight:500;font-size:15px}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top band"><div class="in">
+<div><h1>JPMC Data and AI roadmap</h1><p>Wednesday, Dec 23 to Sunday, Feb 28. It starts from zero, teaches mainly through free videos, and tells you which part of each one to watch.</p></div>
+<div><div id="pct">Nothing ticked yet</div><div class="meter"><i id="bar"></i></div><div class="nums" id="nums"></div><div id="save" role="status"></div><a href="#sync" id="turnon" hidden>Turn on GitHub sync</a></div>
+</div></header>
+<nav class="links scroll" aria-label="Sections"><a href="#day">Day plan</a><a href="#progress">My progress</a><a href="#start">Read first</a><a href="#climb">Basic to advanced</a><a href="#videos">Video guide</a><a href="#projects">Projects</a><a href="#early">10-day fast track</a><a href="#bank">70 questions</a></nav>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.ph{display:flex;justify-content:space-between;gap:12px;margin:16px 0 6px;font-size:14px;color:var(--soft)}.ph b{color:var(--ink);font-weight:600}.ph:first-child{margin-top:0}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wk button{position:relative;height:44px;border:0;border-radius:5px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;overflow:hidden;color:var(--on1)}
+.wk .dow{font-size:13px;color:var(--soft);text-align:center}
+.c1{background:var(--p1)}.c2{background:var(--p2)}.c3{background:var(--p3)}.wk .c4{background:var(--p4);color:var(--on2)}.wk .c5{background:var(--p5);color:var(--on2)}
+.wk button i{position:absolute;left:0;bottom:0;height:5px;background:var(--hot)}
+.wk button.full::after{content:"";position:absolute;right:5px;top:6px;width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.wk button.now{box-shadow:inset 0 0 0 3px var(--hot)}.wk button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.day{border-top:3px solid var(--ink);padding-top:16px}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.dh div{display:flex;gap:8px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);border-radius:6px;font-weight:500}.btn:hover{border-color:var(--ink)}.btn.main{background:var(--band);color:#fff;border-color:transparent}
+.day h2{margin:10px 0 6px}.day h3{font:600 15px/1.3 Inter,sans-serif;color:var(--teal);margin:20px 0 2px}
+.day ul{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.day input{width:22px;height:22px;margin:1px 0 0;accent-color:light-dark(#0b5d63,#69b3b7)}.day label{font-weight:500;cursor:pointer}.day li span{font-size:14px;color:var(--soft);white-space:nowrap}
+.day li.done label{color:var(--soft);text-decoration:line-through}
+.parts{display:flex;flex-direction:column;gap:3px;font-size:15px;margin-top:2px}.parts a{padding:2px 0;width:fit-content}
+.fin{background:var(--wash);padding:14px 16px;margin:18px 0 12px;border-radius:6px}.fin b{display:block}
+.late{margin-top:14px;font-size:15px}.late button{margin:6px 6px 0 0}
+@media(max-width:860px){.plan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="plan"><div class="in plan">
+<div><div id="cal"></div><p class="small" style="margin-top:14px">The colour gets stronger as the level rises from basic to advanced. The orange outline is today.</p><div class="late" id="late"></div></div>
+<div class="day" id="day" aria-live="polite"></div>
+</div></section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;margin:18px 0 26px}.figs div{border-top:3px solid var(--ink);padding-top:10px}.figs b{display:block;font:400 34px/1.1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--soft)}
+#phb u{display:block;height:20px;background:var(--rule);border-radius:3px;overflow:hidden}#phb i{border-radius:0}
+.hist{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;min-height:160px;border-bottom:1px solid var(--rule)}.hist div{text-align:center;font-size:13px}.hist span{display:block;color:var(--soft)}.hist i{display:block;background:var(--p4);border-radius:3px 3px 0 0}.hist small{font-size:13px;color:var(--soft)}
+.sync{margin-top:32px;border-top:1px solid var(--rule);padding-top:22px}.sync ol{padding-left:20px;margin:0 0 14px;max-width:68ch}.sync li{margin-bottom:6px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.row label{display:block;font-weight:500;font-size:15px}.row input[type=password]{display:block;width:min(340px,82vw);min-height:44px;padding:0 12px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px}.sync form[hidden],.sync div[hidden],a[hidden]{display:none}
+.row label.file{display:inline-flex;align-items:center;font-size:16px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--hot)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band wash" id="progress"><div class="in">
+<h2>My progress</h2>
+<div class="figs" id="figs"></div>
+<div class="two">
+<div><h3>Done in each phase</h3><div class="bars" id="phb"></div></div>
+<div><h3>Hours ticked, last 14 days</h3><div class="hist" id="hist"></div></div>
+</div>
+<div class="sync" id="sync">
+<h3>Save ticks to GitHub, so every device shows them</h3>
+<p>Without this, ticks stay in this one browser. With it, they are also kept in a secret gist in your GitHub account, with a history of every change.</p>
+<form id="off">
+<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Study%20roadmap%20ticks" target="_blank" rel="noopener">Open GitHub's token page</a>. The gist box should already be ticked. Tick nothing else.</li><li>Set the expiry to 90 days, so it lasts past Feb 28. Choose Generate token and copy it.</li><li>Paste it here. Do this once on each device, using the same token or a new one.</li></ol>
+<div class="row"><label for="token">GitHub token<input type="password" id="token" autocomplete="off" spellcheck="false"></label><button class="btn main" type="submit">Turn on sync</button></div>
+<p class="small" style="margin-top:10px">The token stays in this browser and is sent only to GitHub. It can edit your gists and nothing else. Never paste it into the code or the repo, and don't use this on a shared computer.</p>
+</form>
+<div id="conn" hidden><p>Sync is on in this browser. <a id="gist" target="_blank" rel="noopener" hidden>See the saved file and its history</a></p><button class="btn" type="button" id="stop">Turn off sync here</button></div>
+<h3 style="margin-top:24px">Backup file</h3>
+<div class="row" style="margin-top:8px"><button class="btn" type="button" id="down">Download my ticks</button><label class="btn file">Restore from a file<input type="file" id="up" accept="application/json,.json"></label></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.two h3{margin-bottom:6px}.two p:last-child{margin:0}
+.bars{display:grid;gap:8px;margin-top:8px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:20px;background:var(--p4);border-radius:3px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:112px minmax(0,1fr) 56px}}
+</style>
+<section class="band" id="start"><div class="in">
+<h2>Read this first</h2>
+<div class="two">
+<div><h3>Find out your selection date tonight</h3><p>The JD asks for June 2027 graduates, fills seats on a rolling basis and gives no start date. An academic internship for that batch could begin, or interview, before Feb 28. Ask your Practice School office. If you have under three weeks, switch to the <a href="#early">10-day fast track</a>.</p></div>
+<div><h3>Check the four hard filters</h3><p>Bachelor's or dual degree in a quantitative or technical field, June 2027 graduation, CGPA of 7 or more, and no active backlogs. No amount of prep gets around these.</p></div>
+<div><h3>How many hours this needs</h3><p>I assumed 6 hours a day until Jan 3, then 4 on weekdays and 7 on weekend days. Every item shows its minutes, so you can see what to cut if you have less.</p><div class="bars" id="bars"></div></div>
+<div><h3>If you fall behind</h3><p>Do the Practise block first, then Build, then Watch. Watch at 1.25x or 1.5x once a teacher's style is familiar. Leave Sundays' last hour free to clear old items; the calendar shows how much of each day is done.</p><p>Try each coding problem for 20 minutes before you open the solution video. Write three lines a day in your GitHub log: learned, built, stuck.</p></div>
+<div><h3>What reported interviews tested</h3><p>Candidates describe an online assessment, a recorded HireVue and a set of 30 to 45 minute rounds: behavioural, technical and a case. Reported questions include KNN versus K-means, precision and recall on imbalanced data, a Bayes problem, Decode Ways and a binary-tree path sum. Sources: <a href="https://www.fastprep.io/experience/2021-2026-jpmorgan-chase-data-ai-intern-oa-interviews-6-experiences-3y3vmqvy0l">FastPrep</a>, <a href="https://www.glassdoor.com/Interview/JPMorganChase-Data-Science-and-AI-Summer-Analyst-Interview-Questions-EI_IE5224839.0,13_KO14,48.htm">Glassdoor</a>. Most reports are from US programs.</p></div>
+<div><h3>What "advanced" means here</h3><p>By Feb 28 you should be a strong intern candidate: solid basics, three projects you can defend, and working knowledge of agents, evals and governance. You will not be an expert in every tool, and you should say so in interviews when asked.</p></div>
+</div></div></section>
+
+<section class="band wash" id="climb"><div class="in">
+<h2>How each skill climbs from basic to advanced</h2>
+<p>Nothing assumes you know it already. Each skill starts on the left and the later steps use what came before.</p>
+<table class="stack"><thead><tr><th>Skill</th><th>Basic</th><th>Working level</th><th>Advanced</th></tr></thead><tbody id="ladder"></tbody></table>
+</div></section>
+
+<section class="band" id="videos"><div class="in">
+<h2>What to watch, and what to skip</h2>
+<p>One main course per topic. Long courses have large parts you don't need for this role, so follow the Watch column and ignore the rest.</p>
+<p class="small">StatQuest, Corey Schafer, NeetCode and some other links open a YouTube search for the exact title, because I could not confirm the direct link. Pick the result from the named channel.</p>
+<table class="stack"><thead><tr><th>Course</th><th>Watch</th><th>Skip</th><th>When</th></tr></thead><tbody id="guide"></tbody></table>
+</div></section>
+
+<style>.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 48px;padding:26px 0;border-top:1px solid var(--rule)}.pj p:last-child{margin:0}.pj dl{margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;font-size:15px}.pj dt{color:var(--soft)}.pj dd{margin:0}@media(max-width:760px){.pj,.pj dl{grid-template-columns:minmax(0,1fr)}.pj dl{gap:2px}.pj dd{margin-bottom:10px}}</style>
+<section class="band wash" id="projects"><div class="in">
+<h2>Three projects, each finished before the next starts</h2>
+<p>I swapped the first project to a smaller, single-table dataset so you can finish it as a beginner. The harder version is listed as the stretch.</p>
+<div id="pj"></div>
+</div></section>
+
+<style>.ten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.ten li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}.ten b{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:19px;color:var(--teal)}@media(max-width:760px){.ten{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="early"><div class="in">
+<h2>If the interview is close: the 10-day fast track</h2>
+<p>Use this instead of the daily plan when your assessment or interview is less than three weeks away. Allow 7 to 8 hours a day.</p>
+<ol class="ten" id="ten"></ol>
+</div></section>
+
+<style>.qa h3{margin:26px 0 6px}.qa details{border-bottom:1px solid var(--rule)}.qa summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500}.qa details p{padding-bottom:12px;margin:0;color:var(--soft)}.cols{columns:2;column-gap:48px}.cols details{break-inside:avoid}@media(max-width:860px){.cols{columns:1}}</style>
+<section class="band wash qa" id="bank"><div class="in">
+<h2>70 questions, with short answers</h2>
+<p>Say your answer aloud first, in 60 to 90 seconds, then open it. Add an example from your own project to every ML and GenAI answer.</p>
+<div id="qa"></div>
+</div></section>
+</main>
+<style>footer{background:var(--band);color:#dcebec}footer p{margin:0;max-width:90ch;font-size:15px}</style>
+<footer class="band"><div class="in"><p>A personal study plan, not affiliated with JPMorganChase. Minutes per item are my estimates. Course outlines were checked on Dec 23, 2026; if a course changes, search the lesson title.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* ---------- item makers: k = w(atch) b(uild) p(ractise), m = minutes ---------- */
+const W=(m,t,...l)=>({k:'w',m,t,l}),D=(m,t,...l)=>({k:'b',m,t,l}),P=(m,t,...l)=>({k:'p',m,t,l});
+const V=(m,t,q)=>W(m,t,['Find the video',yt(q)]);
+const sq=(m,...a)=>W(m,'StatQuest: '+(a.length>1?a.length+' short videos':'one short video'),...a.map(t=>[t,yt('StatQuest '+t)]));
+const CS=['Functions, Variables','Conditionals','Loops','Exceptions','Libraries','Unit Tests','File I/O','Regular Expressions','Object-Oriented Programming','Et Cetera'];
+const cs=(m,n,part)=>W(m,'CS50 Python, Lecture '+n+': '+CS[n]+'. '+part,['Open Lecture '+n,'https://cs50.harvard.edu/python/weeks/'+n+'/']);
+const BA='https://youtu.be/SSKVgrwhzus',ba=(m,part)=>W(m,'Data with Baraa, SQL course. '+part,['Open the course and use its chapter list',BA]);
+const S1='https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo',st=(m,part)=>W(m,'Harvard Stat 110, '+part,['Open the lecture playlist',S1]);
+const CP=['','Getting Started with Data Analysis','DataFrame and Series Basics','Indexes','Filtering','Updating Rows and Columns','Add/Remove Rows and Columns','Sorting Data','Grouping and Aggregating','Cleaning Data','Working with Dates and Time Series Data','Reading/Writing Data to Different Sources'];
+const co=(m,...n)=>W(m,'Corey Schafer, pandas series',...n.map(i=>['Part '+i+': '+CP[i],yt('Corey Schafer Python Pandas Tutorial Part '+i+' '+CP[i])]));
+const SPK='https://www.youtube.com/watch?v=_C8kWso4ne4',RAG='https://www.youtube.com/watch?v=sVcwVQRHIc8',KAR='https://www.youtube.com/watch?v=7xTGNNLPyMI';
+const AG='https://www.deeplearning.ai/short-courses/agentic-ai/',EV='https://www.deeplearning.ai/short-courses/evaluating-and-improving-agentic-applications/',MCP='https://learn.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic';
+const KG='https://www.kaggle.com/c/GiveMeSomeCredit',L50='https://leetcode.com/studyplan/top-sql-50/',DL='https://datalemur.com/questions';
+const ds=(m,...n)=>({k:'p',m,t:'Coding: '+n.join(' and '),dsa:n.length,l:n.flatMap(x=>[[x+' on LeetCode','https://leetcode.com/problems/'+slug(x)+'/'],['Solution video, after 20 minutes of trying',yt('NeetCode '+x)]])});
+const s5=(m,n,sec)=>({k:'p',m,t:'SQL: next '+n+' from the "'+sec+'" section',sql:n,l:[['LeetCode SQL 50',L50]]});
+const dl=(m,...n)=>({k:'p',m,t:'SQL: '+n.join(', '),sql:n.length,l:[['DataLemur question list',DL]]});
+const pz=(m,n,t)=>({k:'p',m,t:n+(n>1?' probability puzzles':' probability puzzle')+(t?': '+t:''),puz:n,l:[['Brainstellar',"https://brainstellar.com/"]]});
+const F='Kaggle: Give Me Some Credit';
+
+/* ---------- the 68 days: [date, title, items, finish line] ---------- */
+const DAYS=[
+['2026-12-23','First program, and the application check',[
+ D(40,'Ask your Practice School office for the selection date and whether applications are open. Confirm the four hard filters. If it is open, apply this week with the resume you have.'),
+ cs(50,0,'Watch up to the end of strings and input().'),
+ D(30,'Open Google Colab, create a GitHub account and a repo called jpmc-prep, and write a program that asks your name and greets you.',['Google Colab','https://colab.research.google.com/'],['GitHub','https://github.com/'])],
+ 'You ran your own Python program and you know your selection date, or who will tell you.'],
+['2026-12-24','Conditions in Python, first SELECT in SQL',[
+ cs(45,0,'Finish it: numbers, def and return.'),cs(70,1,'All of it.'),
+ ba(75,'Chapters: SQL introduction, setup, then the SELECT query basics (FROM, WHERE, ORDER BY, GROUP BY, HAVING).'),
+ D(100,'CS50 Problem Sets 0 and 1: Playback Speed, Tip Calculator, File Extensions, Math Interpreter, Meal Time.',['Problem Set 0','https://cs50.harvard.edu/python/psets/0/'],['Problem Set 1','https://cs50.harvard.edu/python/psets/1/']),
+ s5(35,3,'Select')],'You can say what WHERE does and how it differs from HAVING.'],
+['2026-12-25','Loops, lists, dictionaries',[
+ cs(90,2,'All of it. Lists and dictionaries are what you will use daily.'),
+ ba(45,'Chapter: filtering data (AND, OR, NOT, BETWEEN, IN, LIKE).'),
+ sq(45,'Histograms, Clearly Explained','What is a statistical distribution?','The Normal Distribution, Clearly Explained!!!','The Mean, Variance and Standard Deviation'),
+ D(110,'Problem Set 2: camelCase, twttr, Vanity Plates, Nutrition Facts. Then write a function that returns the standard deviation of a list without a library; a candidate was asked this.',['Problem Set 2','https://cs50.harvard.edu/python/psets/2/']),
+ s5(25,2,'Select')],'Your standard deviation function matches numpy.std on three lists.'],
+['2026-12-26','Errors, libraries and SQL joins',[
+ cs(50,3,'All of it.'),cs(65,4,'Skip the cowsay and API-heavy parts if short of time; keep random, statistics and pip.'),
+ ba(80,'Chapter: SQL joins. Draw each join type on paper as he explains it.'),
+ D(100,'Problem Set 3: Grocery List and Outdated. Problem Set 4: Guessing Game and Little Professor.',['Problem Set 3','https://cs50.harvard.edu/python/psets/3/'],['Problem Set 4','https://cs50.harvard.edu/python/psets/4/']),
+ s5(45,3,'Basic Joins')],'You can explain INNER versus LEFT JOIN with a customer and orders example.'],
+['2026-12-27','Files, Git, and your first push',[
+ cs(75,6,'Focus on the CSV part: reader, DictReader, DictWriter.'),
+ V(65,'Git and GitHub for Beginners crash course, freeCodeCamp. Watch commit, push, branch and merge; skip the SSH section and use HTTPS.','freeCodeCamp Git and GitHub for Beginners Crash Course'),
+ D(75,'Problem Set 6: Lines of Code and Scourgify. Push the whole week to GitHub with a short README.',['Problem Set 6','https://cs50.harvard.edu/python/psets/6/']),
+ D(40,'Submit the application if it is open and not in yet. One page, links to GitHub and LinkedIn.'),
+ s5(45,3,'Basic Joins'),P(30,'Self-check: write FizzBuzz, count words in a string with a dictionary, and one LEFT JOIN query, all without notes.')],
+ 'Your first week of code is on GitHub.'],
+['2026-12-28','pandas: load, select, filter',[
+ co(105,1,2,3,4),ba(80,'Chapters: string, number, date and NULL functions, then CASE WHEN.'),
+ D(100,'Download the loan dataset you will use for Project 1. In Colab, answer: how many rows, which columns have missing values, what share of people defaulted, what is the median income.',[F,KG]),
+ s5(50,3,'Basic Joins')],'You can filter rows by two conditions and select three columns in one line.'],
+['2026-12-29','pandas: change, sort, group',[
+ co(115,5,6,7,8),sq(40,'Population Parameters','The standard error','Confidence Intervals'),
+ V(20,'Big-O notation for coding interviews, NeetCode. All of it.','NeetCode Big-O Notation for coding interviews'),
+ D(70,'Loan data: default rate by age band, by number of dependants, and by income quartile. Write one sentence under each table.'),
+ s5(45,4,'Basic Aggregate Functions'),ds(55,'Contains Duplicate','Two Sum')],'You can write a groupby with two aggregations from memory.'],
+['2026-12-30','Clean data, and subqueries with CTEs',[
+ co(75,9,10),V(25,'Alex the Analyst, pandas course. Only the "Merge, Join, and Concatenate" chapter.','Alex the Analyst Learn Pandas in Under 3 Hours merge join concatenate'),
+ ba(90,'Chapters: subqueries, then CTEs. Skip recursive CTEs for now.'),
+ D(80,'Clean the loan data: missing income, impossible ages, and the odd 96 and 98 codes in the late-payment columns. Note every decision in a text cell.'),
+ s5(45,4,'Basic Aggregate Functions'),ds(30,'Valid Anagram')],'You can turn a nested subquery into a CTE.'],
+['2026-12-31','Charts and hypothesis tests',[
+ V(55,'Corey Schafer, Matplotlib series. Part 1 (first plots), Part 2 (bar charts) and Part 6 (histograms).','Corey Schafer Matplotlib Tutorial Part 1'),
+ sq(60,'Hypothesis Testing and The Null Hypothesis','Alternative Hypotheses: Main Ideas!!!','p-values: What they are and how to interpret them','How to calculate p-values'),
+ D(90,'Make five charts from the loan data. Write the finding as the title of each chart.'),
+ s5(45,4,'Sorting and Grouping'),ds(35,'Group Anagrams')],'You can explain a p-value to a friend without calling it the chance that the null is true.'],
+['2027-01-01','SQL window functions, part 1',[
+ ba(95,'Window function chapters: basics (OVER, PARTITION BY, ORDER BY, frames) and aggregate windows.'),
+ sq(45,'The Central Limit Theorem','Statistical Power, Clearly Explained!!!','Power Analysis, Clearly Explained!!!'),
+ D(75,'Load the loan CSV into DuckDB inside Colab and write 5 window queries, such as each person\'s income rank within their age band.',['DuckDB in Python','https://duckdb.org/docs/api/python/overview']),
+ s5(35,3,'Sorting and Grouping'),ds(40,'Top K Frequent Elements')],'You can say how a window differs from GROUP BY.'],
+['2027-01-02','SQL window functions, part 2',[
+ ba(95,'Window function chapters: ranking (ROW_NUMBER, RANK, DENSE_RANK, NTILE) and value functions (LEAD, LAG, FIRST_VALUE).'),
+ cs(70,8,'First half: class, __init__, methods, __str__. Stop before inheritance.'),
+ D(75,'Turn your loan charts and queries into one tidy notebook with headings.'),
+ dl(60,"User's Third Transaction",'Cards Issued Difference','Card Launch Success'),ds(45,'Product of Array Except Self')],
+ 'You solved the two card questions, which DataLemur tags as JPMorgan questions.'],
+['2027-01-03','Checkpoint 1: basics',[
+ sq(60,'Covariance and Correlation Part 1: Covariance',"Covariance and Correlation Part 2: Pearson's Correlation",'The Main Ideas of Fitting a Line to Data','Linear Regression, Clearly Explained!!!'),
+ P(90,'Self-test, timed: three SQL 50 questions you have not seen, two Python functions, and ten statistics terms explained aloud. Mark honestly.'),
+ D(75,'Publish the loan analysis with a README: question, data, five findings, limits.'),
+ s5(40,3,'Advanced Select and Joins'),P(45,'Relearn the three weakest topics from the self-test. Re-watch only those chapters.')],
+ 'Pass mark: 2 of 3 SQL, both Python functions, 7 of 10 terms. Below that, spend Monday repeating before moving on.'],
+
+['2027-01-04','Probability starts, and NumPy',[
+ st(55,'Lecture 1: counting and sampling. Skip the last ten minutes if lost.'),
+ V(45,'Keith Galli, Complete NumPy Tutorial. Watch arrays, indexing, maths and statistics; skip the rest.','Keith Galli Complete Python NumPy Tutorial'),
+ D(45,'Simulate the birthday problem with NumPy: how many people until a shared birthday is more likely than not?'),
+ s5(30,2,'Advanced Select and Joins'),ds(35,'Valid Palindrome'),pz(15,1,'any easy one')],'Your simulation gives 23.'],
+['2027-01-05','Conditional probability, first model',[
+ st(50,"Lecture 4: conditional probability and Bayes' rule."),
+ V(15,'3Blue1Brown, Bayes theorem, the geometry of changing beliefs. All of it.','3Blue1Brown Bayes theorem the geometry of changing beliefs'),
+ sq(45,'A Gentle Introduction to Machine Learning','Machine Learning Fundamentals: Cross Validation','The Confusion Matrix','Sensitivity and Specificity','Bias and Variance'),
+ D(60,'Kaggle Learn, Intro to Machine Learning: lessons 1 to 5. Short reading with exercises.',['Open the course','https://www.kaggle.com/learn/intro-to-machine-learning']),
+ s5(25,2,'Advanced Select and Joins'),ds(35,'Two Sum II - Input Array Is Sorted')],'You can solve the 99% accurate disease test on paper.'],
+['2027-01-06','Regression from the inside',[
+ st(60,'Lecture 6: Monty Hall and Simpson\'s paradox. Watch Lecture 5 only if Bayes still feels shaky.'),
+ sq(45,'Gradient Descent, Step-by-Step','Multiple Regression, Clearly Explained!!!','R-squared explained'),
+ D(55,'Code linear regression with gradient descent in NumPy. Check it against scikit-learn.'),
+ s5(25,2,'Subqueries'),ds(45,'3Sum')],'Your slope and intercept match scikit-learn to two decimals.'],
+['2027-01-07','Logistic regression',[
+ sq(75,'Odds and Log(Odds), Clearly Explained!!!','Logistic Regression','Logistic Regression Details Pt1: Coefficients','Logistic Regression Details Pt 2: Maximum Likelihood','Probability vs Likelihood'),
+ D(90,'Train logistic regression on the loan data with a train/test split. Print the confusion matrix, precision and recall.'),
+ s5(25,2,'Subqueries'),ds(30,'Best Time to Buy and Sell Stock'),pz(15,1,'Bayes')],'You can explain why 93% accuracy is useless when about 7% of people default.'],
+['2027-01-08','ROC, thresholds, regularisation',[
+ sq(75,'ROC and AUC, Clearly Explained!','Regularization Part 1: Ridge (L2) Regression','Regularization Part 2: Lasso (L1) Regression','Ridge vs Lasso Regression, Visualized!!!'),
+ D(85,'Draw ROC and precision-recall curves. Pick a threshold where a missed defaulter costs five times a wrongly refused customer.'),
+ s5(35,3,'Subqueries'),ds(40,'Longest Substring Without Repeating Characters')],'You chose a threshold with money, not with 0.5.'],
+['2027-01-09','Trees and random forests',[
+ sq(100,'Decision and Classification Trees, Clearly Explained!!!','Decision Trees, Part 2 - Feature Selection and Missing Data','Regression Trees, Clearly Explained!!!','How to Prune Regression Trees, Clearly Explained!!!','Random Forests Part 1 - Building, Using and Evaluating'),
+ st(50,'Lecture 9: expected value, indicator variables, linearity.'),
+ D(110,'Compare logistic regression, one tree and a random forest on the loan data in one results table.'),
+ D(70,'Start the Project 1 repo: data, notebooks, src, tests and README folders. Write the business question at the top.'),
+ ds(55,'Valid Parentheses','Min Stack'),pz(25,2,'expected value')],'You can explain why a forest overfits less than one tree.'],
+['2027-01-10','Gradient boosting',[
+ sq(95,'Gradient Boost Part 1 (of 4): Regression Main Ideas','Gradient Boost Part 3 (of 4): Classification','XGBoost Part 1 (of 4): Regression','XGBoost Part 2 (of 4): Classification'),
+ st(40,'Lecture 11: the Poisson distribution. First half only.'),
+ D(160,'Kaggle Learn, Intermediate Machine Learning: Missing Values, Categorical Variables, Pipelines, Cross-Validation, XGBoost, Data Leakage. Then train LightGBM on the loan data.',['Open the course','https://www.kaggle.com/learn/intermediate-machine-learning']),
+ s5(40,3,'Advanced String Functions / Regex / Clause'),ds(45,'Longest Repeating Character Replacement'),P(30,'Review: explain boosting aloud in three minutes and record it.')],
+ 'LightGBM beats your logistic baseline, or you can say why it does not.'],
+['2027-01-11','Clustering, KNN and imbalance',[
+ sq(50,'K-means clustering','K-nearest neighbors, Clearly Explained','PCA main ideas in only 5 minutes!!!','Clustering with DBSCAN, Clearly Explained!!!'),
+ V(25,'codebasics, Handling imbalanced dataset in machine learning. Watch the idea of each method; skip the ANN code.','codebasics handling imbalanced dataset machine learning'),
+ D(85,'Project 1: build ten features (debt ratio bands, total late payments, income per dependant) and add class weights.'),
+ s5(25,2,'Advanced String Functions / Regex / Clause'),ds(30,'Evaluate Reverse Polish Notation'),pz(15,1)],'You can answer KNN versus K-means in 30 seconds.'],
+['2027-01-12','Explain and calibrate the model',[
+ V(30,'SHAP values explained, A Data Odyssey. Watch the introduction and the Python walkthrough.','A Data Odyssey SHAP values Python'),
+ V(15,'Probability calibration explained. Any 10 to 15 minute video on reliability curves.','probability calibration reliability curve machine learning explained'),
+ D(120,'Project 1: SHAP summary plot, three plain-English reasons for one refused person, and a calibration plot.'),
+ s5(25,2,'Advanced String Functions / Regex / Clause'),ds(40,'Daily Temperatures')],'You can tell one customer why they were refused, in one sentence.'],
+['2027-01-13','Credit risk in money terms',[
+ V(30,'Credit risk basics: PD, LGD and EAD. One clear explainer is enough.','credit risk PD LGD EAD expected loss explained'),
+ sq(20,'Maximum Likelihood, clearly explained!!!','p-hacking: What it is and how to avoid it!'),
+ D(105,'Project 1: compute expected loss = PD x LGD x EAD with stated assumptions. Plot profit against approval rate and choose the cutoff.'),
+ dl(25,'Histogram of Tweets'),ds(45,'Binary Search','Search a 2D Matrix')],'You can state your cutoff and what it saves per 10,000 applicants.'],
+['2027-01-14','From notebook to real code',[
+ cs(45,5,'All of it: assert, then pytest.'),
+ V(20,'MLflow tracking in 15 to 20 minutes. Watch experiment, run, params and metrics.','MLflow tracking tutorial beginners experiment runs metrics'),
+ D(95,'Project 1: move the cleaning, features and training into functions in src. Add three pytest tests and log runs in MLflow.'),
+ dl(25,'Data Science Skills'),ds(40,'Koko Eating Bananas'),pz(15,1)],'pytest passes and MLflow shows at least three runs.'],
+['2027-01-15','Put the model in an app',[
+ V(30,'Streamlit crash course. Watch layout, input widgets and caching.','Streamlit crash course python beginners'),
+ D(135,'Project 1: a Streamlit app. Enter a borrower, see the risk, the decision and the top three reasons.',['Streamlit docs','https://docs.streamlit.io/']),
+ dl(25,'Page With No Likes'),ds(40,'Find Minimum in Rotated Sorted Array')],'A friend can use the app without help.'],
+['2027-01-16','Model card, fairness, ship Project 1',[
+ V(25,'Model risk management in banks explained. Then skim the first page of the 2026 US guidance.','model risk management banks explained validation'),
+ W(20,'US model risk guidance, April 2026. Read the summary section only.',['OCC Bulletin 2026-13','https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html']),
+ st(50,'Lecture 29: law of large numbers and the central limit theorem.'),
+ D(220,'Finish Project 1: a one-page model card, error rates by age group, what happens if you drop age, README with a results table, and deploy on Streamlit Community Cloud.'),
+ dl(30,'Unfinished Parts'),ds(45,'Search in Rotated Sorted Array'),pz(20,2)],'Project 1 is live with a link anyone can open.'],
+['2027-01-17','Checkpoint 2: mock assessment 1',[
+ P(90,'Mock assessment: two new easy or medium coding problems in 60 minutes, then 15 multiple-choice questions on probability, statistics and Python from any free quiz.'),
+ P(60,'Review every miss. Start a mistakes file: what I did, why it was wrong, the rule.'),
+ V(35,'NeetCode, Python for Coding Interviews. Watch lists, dictionaries, heaps and sorting.','NeetCode Python for Coding Interviews Everything you need to Know'),
+ D(95,'Record a two-minute pitch of Project 1. Watch it once, fix it, record again.'),
+ dl(45,'Laptop vs. Mobile Viewership','Second Highest Salary'),ds(55,'Reverse Linked List','Merge Two Sorted Lists')],
+ 'One of two coding problems solved in time, and a pitch you would not be embarrassed to send.'],
+
+['2027-01-18','Spark basics',[
+ W(50,'PySpark Tutorial, freeCodeCamp. Watch 0:15 to 45:19: introduction, DataFrames, missing values. Skip local installation.',['Start at 0:15',SPK+'&t=15s'],['Missing values, 31:35',SPK+'&t=1895s']),
+ D(110,'Sign up for Databricks Free Edition. Upload the loan CSV and repeat your cleaning steps in PySpark.',['Free Edition sign-up','https://docs.databricks.com/aws/en/getting-started/free-edition']),
+ dl(25,'Average Post Hiatus (Part 1)'),ds(30,'Linked List Cycle'),pz(15,1)],'You can explain why Spark does nothing until you ask for a result.'],
+['2027-01-19','Spark grouping, joins and speed',[
+ W(20,'PySpark Tutorial, 45:19 to 1:02:58: filters, groupBy, aggregates. Skip everything after 1:12:46, which shows an older Databricks.',['Start at 45:19',SPK+'&t=2719s']),
+ V(35,'Spark architecture explained: driver, executors, partitions, shuffle. One 30-minute explainer.','Apache Spark architecture explained partitions shuffle lazy evaluation'),
+ D(100,'In PySpark: a groupBy, a join to a small lookup table, and one window function. Compare with your pandas answers.'),
+ dl(25,'Teams Power Users'),ds(40,'Remove Nth Node From End of List'),pz(15,1)],'You can say why a shuffle is slow.'],
+['2027-01-20','Bronze, silver, gold tables',[
+ V(40,'Medallion architecture and Delta Lake on the Databricks channel. Watch what each layer is for, and time travel.','Databricks medallion architecture Delta Lake explained'),
+ D(125,'Turn the loan pipeline into three Delta tables: raw, cleaned, features. Add two data-quality checks that fail loudly.'),
+ dl(25,'Duplicate Job Listings'),ds(45,'Reorder List')],'Three tables exist, and a bad row stops the run.'],
+['2027-01-21','Governance you can show',[
+ V(35,'Data governance, metadata and lineage explained. Then the Unity Catalog introduction from Databricks.','data governance metadata lineage explained Unity Catalog introduction'),
+ V(30,'Binary tree algorithms for interviews, freeCodeCamp. Watch depth-first and breadth-first values. The code is JavaScript; follow the drawings.','freeCodeCamp Binary Tree Algorithms for Technical Interviews'),
+ D(105,'Add table and column comments, tag personal data, look at the lineage view, and schedule the pipeline as a job.'),
+ dl(25,'Cities With Completed Trades'),ds(40,'Invert Binary Tree','Maximum Depth of Binary Tree')],'You can show where a feature came from, back to the raw file.'],
+['2027-01-22','Snowflake and AWS basics',[
+ V(30,'Snowflake architecture explained: storage, warehouses, roles, stages.','Snowflake architecture explained beginners warehouses stages roles'),
+ V(25,'Fireship, Top 50+ AWS Services Explained. Note only S3, IAM, EC2, Lambda, SageMaker and Bedrock.','Fireship Top 50+ AWS Services Explained in 10 Minutes'),
+ D(100,'Start the 30-day Snowflake trial today, not earlier. Do the introductory tutorial: database, stage, load, query.',['Snowflake tutorials','https://docs.snowflake.com/learn-tutorials'],['Start the trial','https://signup.snowflake.com/']),
+ dl(25,'Average Review Ratings'),ds(40,'Diameter of Binary Tree'),pz(15,1)],'You can explain a Snowflake warehouse to someone who thinks it stores data.'],
+['2027-01-23','A/B testing basics, Project 2 data',[
+ V(70,'freeCodeCamp, A/B testing crash course by Tatev. Chapters: Basics of A/B Testing, Key Parameters, Formulating Hypotheses and Primary Metrics.','freeCodeCamp Data Science Essentials Crash Course in A/B Testing with Case Study'),
+ V(20,'dbt in 15 to 20 minutes: models, tests, docs. Know what it is; you do not need to build with it.','what is dbt data build tool explained beginners'),
+ D(170,'Load the Hillstrom email experiment into Snowflake. Write 8 queries: group sizes, visit rate, conversion rate, spend by group.',['scikit-uplift, with the Hillstrom loader','https://www.uplift-modeling.com/']),
+ D(50,'Add the Databricks pipeline and a diagram to the Project 1 README.'),
+ dl(45,'App Click-through Rate (CTR)',"Tweets' Rolling Averages"),ds(50,'Same Tree','Subtree of Another Tree')],'You know the conversion rate of each email group.'],
+['2027-01-24','Read out a real experiment',[
+ V(65,'Same A/B course. Chapters: Designing an A/B Test, then Analyzing A/B Test Results in Python.','freeCodeCamp Data Science Essentials Crash Course in A/B Testing with Case Study'),
+ V(25,'Emma Ding, sample size for A/B tests. Watch how the formula is built.','Emma Ding A/B testing sample size calculation'),
+ D(180,'Project 2: check the groups are balanced, then the difference in conversion with a confidence interval, written as one clear sentence for a manager.',['Sample-size calculator','https://www.evanmiller.org/ab-testing/sample-size.html']),
+ dl(35,'Second Day Confirmation'),ds(65,'Lowest Common Ancestor of a Binary Search Tree','Binary Tree Level Order Traversal'),P(35,'Review the mistakes file and re-solve two old problems.')],'You wrote the result with an interval, not only a p-value.'],
+['2027-01-25','What goes wrong in experiments',[
+ V(45,'Emma Ding, A/B testing pitfalls: peeking, novelty effect, interference, multiple testing.','Emma Ding A/B testing common mistakes novelty effect interference'),
+ D(90,'By hand: people needed per group to detect 10% to 12% conversion at 5% significance and 80% power. Then simulate peeking daily and count false alarms.'),
+ dl(25,'Sending vs. Opening Snaps'),ds(45,'Validate Binary Search Tree'),pz(15,1)],'Your answer is about 3,800 per group, and peeking gave far more than 5% false alarms.'],
+['2027-01-26','Correlation is not causation',[
+ V(20,'Shaw Talebi, Causal Effects: an introduction. All of it.','Shaw Talebi Causal Effects An Introduction'),
+ W(55,'Brady Neal, causal inference course. Week 2, Potential Outcomes: first hour.',['Course page with videos','https://bradyneal.github.io/causal-inference-course']),
+ D(80,'Simulate confounding: richer customers get more offers and also spend more. Show the naive answer is wrong, then fix it by adjusting.'),
+ dl(25,'Highest-Grossing Items'),ds(40,'Kth Smallest Element in a BST'),pz(15,1)],'Your adjusted estimate recovers the true effect you planted.'],
+['2027-01-27','When you cannot randomise',[
+ W(45,'Brady Neal, the difference-in-differences week. First half.',['Course page with videos','https://bradyneal.github.io/causal-inference-course']),
+ V(20,'Shaw Talebi, Causal Effects via Propensity Scores. All of it.','Shaw Talebi Causal Effects via Propensity Scores'),
+ D(85,'One page: how you would measure the effect of closing a bank branch. Name the method, the assumption, and what would break it. Use your econometrics here.'),
+ dl(25,'Top Three Salaries'),ds(60,'Binary Tree Maximum Path Sum')],'You can state the parallel-trends assumption in plain words. The tree problem was a reported JPMC question.'],
+['2027-01-28','Uplift: who changes because of the offer',[
+ V(30,'Uplift modelling explained: persuadables, sure things, lost causes, sleeping dogs.','uplift modeling explained persuadables T-learner'),
+ W(30,'Causal Inference for the Brave and True, the Meta Learners chapter. Read up to the T-learner.',['Open the book','https://matheusfacure.github.io/python-causality-handbook/']),
+ D(105,'Project 2: a T-learner. One LightGBM model for people who got an email, one for people who did not; uplift is the difference.'),
+ dl(25,'Signup Activation Rate'),ds(50,'Kth Largest Element in a Stream','Last Stone Weight')],'You can explain why the likeliest buyer may be the wrong person to target.'],
+['2027-01-29','Turn uplift into profit',[
+ V(20,'Qini curve and uplift evaluation explained.','Qini curve uplift model evaluation explained'),
+ D(130,'Project 2: a Qini curve, then profit when you email the top 10%, 20%, up to 100%. State the best depth and your cost assumption.'),
+ dl(25,'Supercloud Customer'),ds(40,'K Closest Points to Origin'),pz(15,1)],'You have one chart that tells a marketing head how many people to email.'],
+['2027-01-30','Ship Project 2',[
+ W(40,'3Blue1Brown, neural networks. Chapters 1 and 2: what a network is, and gradient descent.',['Open the series','https://www.3blue1brown.com/topics/neural-networks']),
+ D(230,'Finish Project 2: Streamlit page, README, and a one-page memo with recommendation, expected profit and risks. Export what you need from Snowflake before the trial ends.'),
+ dl(40,'Odd and Even Measurements','Histogram of Users and Purchases'),ds(70,'Kth Largest Element in an Array','Subsets'),pz(20,2)],'Project 2 is live, and the memo fits on one page.'],
+['2027-01-31','Checkpoint 3: mock interview 1',[
+ P(50,'Mock with a friend or an AI interviewer: ten minutes of SQL, ten of statistics, twenty-five on Project 1. Record it.'),
+ P(55,'Review the recording. Add every miss to the mistakes file.'),
+ W(20,'3Blue1Brown, Chapter 3: backpropagation, intuitively.',['Open the series','https://www.3blue1brown.com/topics/neural-networks']),
+ sq(50,'Neural Networks Pt. 1: Inside the Black Box','Neural Networks Pt. 2: Backpropagation Main Ideas','Neural Networks Pt. 3: ReLU In Action!!!','Neural Networks Part 5: ArgMax and SoftMax','Neural Networks Part 6: Cross Entropy'),
+ D(150,'J.P. Morgan Quantitative Research job simulation on Forage. Do the loan-default and FICO tasks properly; the price-data tasks can be quick. Stretch: finish all of it for the certificate.',['J.P. Morgan on Forage','https://www.theforage.com/company/jpmorgan']),
+ ds(45,'Combination Sum')],'You can explain backpropagation without equations.'],
+
+['2027-02-01','Transformers and attention',[
+ W(55,'3Blue1Brown, Chapters 5 and 6: transformers, then attention step by step. Pause and redraw the attention grid.',['Open the series','https://www.3blue1brown.com/topics/neural-networks']),
+ V(40,'Graph algorithms for interviews, freeCodeCamp. Watch depth-first, breadth-first and connected components. JavaScript again; follow the idea.','freeCodeCamp Graph Algorithms for Technical Interviews'),
+ D(55,'Write one page: how a sentence becomes a prediction, using token, embedding, attention and softmax. No copying.'),
+ dl(25,'Compressed Mean'),ds(45,'Number of Islands'),pz(15,1)],'You can explain attention with the sentence "the bank raised its rates".'],
+['2027-02-02','How ChatGPT-style models are made, 1',[
+ W(80,'Andrej Karpathy, Deep Dive into LLMs like ChatGPT. The first 1 hour 40 minutes at 1.25x: data, tokens, pretraining, fine-tuning, hallucinations.',['Start here',KAR]),
+ D(85,'Make your first LLM calls from Python on a free option: Ollama on your laptop or the models in Databricks Free Edition. Ask for JSON and validate it.',['Ollama','https://ollama.com/']),
+ dl(25,'International Call Percentage'),ds(35,'Max Area of Island')],'Your code gets valid JSON back ten times in a row.'],
+['2027-02-03','How ChatGPT-style models are made, 2',[
+ W(85,'Karpathy, from 1:40:00 to the end at 1.25x: why models need to think step by step, reinforcement learning, human feedback.',['Start at 1:40:00',KAR+'&t=6000s']),
+ D(90,'Project 3: download CFPB complaints for a few large banks. Build a TF-IDF plus logistic regression classifier for the product label. This is the score an LLM must beat.',['CFPB complaint data','https://www.consumerfinance.gov/data-research/consumer-complaints/']),
+ dl(20,'Swapped Food Delivery'),ds(45,'Clone Graph')],'You have a baseline accuracy written down.'],
+['2027-02-04','Prompting and embeddings',[
+ V(45,'DeepLearning.AI, ChatGPT Prompt Engineering for Developers. Lessons: Guidelines, Iterative, Inferring. The ideas apply to any model.','DeepLearning.AI ChatGPT Prompt Engineering for Developers guidelines iterative'),
+ sq(17,'Word Embedding and Word2Vec, Clearly Explained!!!'),
+ D(100,'Project 3: classify 200 complaints with an LLM, first with no examples, then with three. Compare both with the baseline on accuracy, cost and time.'),
+ dl(25,'Patient Support Analysis (Part 1)'),ds(45,'Rotting Oranges')],'You have a table with three rows: baseline, zero-shot, few-shot.'],
+['2027-02-05','RAG from scratch',[
+ W(30,'RAG From Scratch, freeCodeCamp. Watch 0:00 to 28:20: overview, indexing, retrieval, generation, multi-query. Skip 28:20 to 52:07 for now.',['Start here',RAG],['Generation, 15:52',RAG+'&t=952s']),
+ D(130,"Project 3: split JPMorganChase's 2025 annual report into chunks, embed them, retrieve the top five for a question, and answer with page numbers.",['Annual report','https://www.jpmorganchase.com/ir/annual-report']),
+ dl(25,'FAANG Stock Min-Max (Part 1)'),ds(50,'Course Schedule')],'Every answer shows the page it came from.'],
+['2027-02-06','Evals: measure, don\'t guess',[
+ W(45,'Agentic AI, Andrew Ng. Module 1, all eight videos.',['Open the course',AG]),
+ W(45,'Agentic AI, Module 4: Evaluations, Error analysis, More error analysis examples, Component-level evaluations, How to address problems.',['Open the course',AG]),
+ V(30,'Dynamic programming, freeCodeCamp. Watch only fib and gridTraveler with memoization.','freeCodeCamp Dynamic Programming Learn to Solve Algorithmic Problems memoization'),
+ D(190,'Project 3: write 40 questions with known answers and pages. Measure how often the right page is in the top five, and how often the answer is supported by it.'),
+ dl(35,'Active User Retention'),ds(45,'Climbing Stairs','Min Cost Climbing Stairs'),pz(20,2)],'You have two numbers for your RAG system and you trust them.'],
+['2027-02-07','Fix the biggest failure',[
+ W(35,'Evaluating and Improving Agentic Applications. Module 1, the five videos. Labs optional.',['Open the course',EV]),
+ W(20,'Same course, Module 3: Using an LLM Judge, Writing a Custom Rubric, Validating LLM Judges.',['Open the course',EV]),
+ D(210,'Project 3: read 40 answers, sort the failures into types, fix the largest type once (chunk size, hybrid search or a reranker), and re-measure.'),
+ P(60,'Self-test: explain RAG, embeddings, chunking, recall@5 and LLM-as-judge aloud. Then re-solve three old coding problems.'),
+ dl(35,'Y-on-Y Growth Rate'),ds(45,'House Robber')],'You have a before number, a change and an after number. This is your best interview story.'],
+['2027-02-08','Agents: reflection and tools',[
+ W(25,'Agentic AI, Module 2, the five videos on reflection.',['Open the course',AG]),
+ W(28,'Agentic AI, Module 3: What are tools?, Creating a tool, Tool syntax, Code execution, MCP.',['Open the course',AG]),
+ D(110,'Project 3, tool one: turn a question into SQL over the complaints table in DuckDB. Read-only, one table, 100 rows at most.'),
+ dl(25,'Median Google Search Frequency'),ds(40,'House Robber II'),pz(10,1)],'A question in English returns the right count.'],
+['2027-02-09','A working agent',[
+ W(33,'Agentic AI, Module 5, the six teaching videos on planning and multi-agent work.',['Open the course',AG]),
+ D(125,'Project 3: an agent loop in plain Python with three tools: document search, SQL, calculator. Cap it at six steps and log each one.'),
+ dl(25,'Advertiser Status'),ds(55,'Decode Ways')],'The agent answers a question that needs two tools. Decode Ways was a reported JPMC HireVue task.'],
+['2027-02-10','MCP: plug tools into any AI app',[
+ W(45,'MCP: Build Rich-Context AI Apps with Anthropic. Lessons: Introduction, Why MCP, MCP Architecture, Chatbot Example, Creating an MCP Server.',['Open the course',MCP]),
+ D(120,'Project 3: expose your three tools as an MCP server and test it in MCP Inspector.',['MCP docs','https://modelcontextprotocol.io/']),
+ dl(25,'3-Topping Pizzas'),ds(50,'Coin Change')],'You can explain what MCP solves in two sentences.'],
+['2027-02-11','Make it safe',[
+ V(30,'Prompt injection and the OWASP Top 10 for LLM applications explained.','OWASP Top 10 LLM applications prompt injection explained'),
+ W(15,'Evaluating course, Module 4: Evaluating Actions and Tool Calls, Evaluating Trajectories.',['Open the course',EV]),
+ D(125,'Project 3: remove personal data from inputs, add ten prompt-injection tests, block any SQL that is not a SELECT, and make "I don\'t know" a valid answer.',['OWASP list','https://genai.owasp.org/llm-top-10/']),
+ dl(25,'Repeated Payments'),ds(45,'Longest Increasing Subsequence')],'All ten attacks fail, and you can say which control stopped each.'],
+['2027-02-12','Docker and deployment',[
+ V(55,'TechWorld with Nana, Docker Crash Course for Absolute Beginners. At 1.25x, all of it.','TechWorld with Nana Docker Crash Course for Absolute Beginners NEW'),
+ D(120,'Project 3: a Streamlit front end, a Dockerfile, and a public deployment on Hugging Face Spaces or Streamlit Community Cloud.'),
+ dl(25,'Card Launch Success (again, timed: 10 minutes)'),ds(35,'Unique Paths')],'A public link works on your phone.'],
+['2027-02-13','Automate the checks, ship Project 3',[
+ W(10,'Agentic AI, Module 4: Latency, cost optimization, and Development process summary.',['Open the course',AG]),
+ V(30,'GitHub Actions for beginners: run tests on every push.','GitHub Actions tutorial beginners run pytest on push'),
+ D(260,'Project 3: tests and evals run on every push. Add a system card (what it does, limits, controls), cost per 100 questions, README, and a 3-minute demo video.'),
+ dl(35,'Maximize Prime Item Inventory'),ds(50,'Longest Common Subsequence'),pz(20,2)],'All three projects are live.'],
+['2027-02-14','Checkpoint 4: mock interview 2',[
+ P(60,'Mock: 20 minutes on Project 3, 15 of ML theory, 20 designing "an assistant that helps call-centre staff answer card-dispute questions". Record it.'),
+ P(60,'Review the recording and update the mistakes file.'),
+ V(40,'A generative AI system design interview walkthrough. Copy the structure, not the answer.','generative AI system design interview RAG chatbot walkthrough'),
+ D(150,'Fix what the mock exposed in Project 3. Rehearse a 2-minute and a 10-minute version.'),
+ P(35,'Re-solve three SQL questions you got wrong earlier.'),ds(60,'Maximum Subarray','Jump Game')],'You can draw Project 3 in three minutes and point to where an attack would be stopped.'],
+
+['2027-02-15','Resume and GitHub',[
+ D(150,'Resume version 2 on one page, with real numbers from all three projects. Pin the repos and check every README opens with what it does and a result.'),
+ P(50,'Question bank 1 to 20 aloud. Mark the weak ones.',['Go to the questions','#bank']),
+ ds(40,'Merge Intervals')],'Every bullet has a verb, a method and a number you can defend.'],
+['2027-02-16','How a bank makes money',[
+ V(35,'Khan Academy, Banking 1 and Banking 2: a bank\'s income statement.','Khan Academy Banking 2 A bank\'s income statement'),
+ W(50,'JPMorganChase 2025 annual report. Read the CEO letter\'s AI passages and the one-page summary of each business.',['Annual report and letters','https://www.jpmorganchase.com/ir/annual-report'],['Innovation Week 2026 takeaways','https://www.jpmorganchase.com/about/technology/blog/key-takeaways-from-innovation-week-2026']),
+ D(40,'Write "Why JPMC?" and "Why Data and AI?" in five sentences each.'),
+ P(55,'Question bank 21 to 33 aloud.',['Go to the questions','#bank']),P(45,'Re-solve two coding problems from the mistakes file, timed.')],'You can name the four parts of the firm and one AI use in each.'],
+['2027-02-17','Governance and regulation',[
+ W(75,'Read the summary of each, and write one line on why a bank cares: US model risk guidance, India\'s data protection rules, the RBI\'s AI framework.',['OCC Bulletin 2026-13','https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html'],['DPDP Rules, government note','https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf'],['RBI FREE-AI report','https://rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=1306']),
+ D(65,'Project 1 talk track: why this metric, what failed, what it costs, what a validator would attack first.'),
+ P(55,'Question bank 34 to 45 aloud.',['Go to the questions','#bank']),ds(40,'Non-overlapping Intervals')],'You can explain each rule in 30 seconds.'],
+['2027-02-18','Case interviews',[
+ V(35,'Fraud detection system design interview. Watch how they pick the metric.','fraud detection machine learning system design interview'),
+ D(80,'Case 1, aloud and timed: "Our card-fraud model misses too much fraud. What do you do?" Cover the cost of each error, data, threshold, rollout and monitoring.'),
+ P(60,'Question bank 46 to 58 aloud.',['Go to the questions','#bank']),P(60,'Two timed SQL questions and one coding problem from the mistakes file.')],'Your case answer ends with a number in money.'],
+['2027-02-19','Behavioural stories',[
+ D(140,'Write four STAR stories: a failure, a conflict, an unclear task, a tight deadline. Record three answers on camera with 30 seconds to prepare and 2 minutes to speak.',['JPMC business principles','https://www.jpmorganchase.com/about/our-business/business-principles']),
+ P(55,'Question bank 59 to 70 aloud.',['Go to the questions','#bank']),P(40,'Re-solve one tree and one graph problem.')],'Each story ends with a result and what you learned.'],
+['2027-02-20','Mock 3: a full interview day',[
+ P(130,'Three rounds back to back with short breaks: behavioural, technical, case. Use three different people if you can.'),
+ P(60,'Write down feedback the same hour. List your ten weakest spots.'),
+ D(80,'Four more STAR stories: leading without authority, a data problem you caught, explaining something technical, helping a teammate.'),
+ D(60,'Case 2, aloud: "Deposits are leaving. Which customers should get a retention offer?" Use Project 2.'),
+ P(75,'Mock assessment 2: two medium problems in 60 minutes, then ten multiple-choice questions.')],'You have a list of ten weak spots, in order.'],
+['2027-02-21','Repair day',[
+ P(200,'Work through weak spots 1 to 5. Re-watch only the exact video part, then explain it aloud.'),
+ D(45,'LinkedIn: headline, three featured projects, and one post about your before-and-after eval result.'),
+ D(60,'Case 3, aloud: "Should we use GenAI to route customer complaints?" Include cost, risk and a human check.'),
+ P(60,'Three SQL questions, timed at ten minutes each.')],'Five weak spots are crossed off.'],
+['2027-02-22','Assessment practice',[
+ P(90,'Mock assessment 3: two medium problems and 15 multiple-choice questions.'),P(50,'Review every miss.'),
+ P(60,'Weak spots 6 to 8.'),P(35,'Two window-function questions, timed.')],'Both problems solved, or you know exactly why not.'],
+['2027-02-23','Live SQL and probability',[
+ P(50,'Live SQL mock on a bank schema: customers, accounts, transactions. Talk while you type.'),
+ P(60,'Ten probability questions: Bayes, expected value, coins, dice.'),P(60,'Weak spots 9 and 10.'),
+ D(50,'Your two-minute market view: one theme in the economy, one in banking, one in AI, and what each means for JPMC.')],'You can deliver the market view without notes.'],
+['2027-02-24','Mock 4: project grilling',[
+ P(60,'A friend picks one project and asks "why?" for 30 minutes, then switches to another.'),
+ D(110,'Fix every gap it found, in the README and in your talk track.'),P(50,'Twenty random questions from the bank.',['Go to the questions','#bank'])],'No question about your own work surprises you.'],
+['2027-02-25','Case plus GenAI design',[
+ P(90,'Two prompts, 40 minutes each: "How would you prove an AI assistant made bankers more productive?" and "Design a RAG assistant for credit-policy documents."'),
+ D(70,'Record three HireVue-style answers. Compare with the ones from Feb 19.'),P(60,'Two coding problems from the mistakes file.')],'You raised evaluation, cost and risk before being asked.'],
+['2027-02-26','Everything aloud, once',[
+ P(130,'All 70 questions, one minute each. Skip none.',['Go to the questions','#bank']),
+ D(40,'Prepare five questions to ask your interviewers, such as how a prototype reaches production and where model review comes in.'),
+ P(50,'Repeat the ten answers you liked least.')],'At least 60 of 70 were clean.'],
+['2027-02-27','Mock 5: final full interview day',[
+ P(130,'Three rounds back to back, dressed and on camera.'),P(70,'Review, and write only the three things to remember.'),
+ D(70,'Open every project link on another device. Fix anything broken.'),P(60,'One coding problem and two SQL questions, relaxed.')],'You would hire the person in the recording.'],
+['2027-02-28','Rest, and the final check',[
+ P(60,'Read the mistakes file and the three reminders. Nothing new today.'),
+ D(40,'Final check: resume, GitHub, LinkedIn, three live projects, eight stories, five questions to ask.')],'You are ready. Sleep.']
+];
+
+/* ---------- reference data ---------- */
+const PH=[['Basics','self-test Jan 3'],['Statistics and ML','Project 1 live Jan 16'],['Platforms and experiments','Project 2 live Jan 30'],['LLMs and agents','Project 3 live Feb 13'],['Interview mode','final mock Feb 27']];
+const LADDER=[
+['Python','Variables, loops, functions, files (Dec 23 to 27)','pandas, NumPy, charts, classes (Dec 28 to Jan 4)','Tested modules, apps, Docker, automated checks (Jan 14 to Feb 13)'],
+['SQL','SELECT, filters, joins (Dec 24 to 28)','CTEs and window functions (Dec 30 to Jan 2)','Timed medium and hard questions on bank data (Jan 13 to Feb 27)'],
+['Probability and statistics','Averages, spread, normal curve (Dec 25 to 31)','Bayes, expected value, tests, power (Jan 1 to 16)','Interview puzzles, timed and aloud (Jan 18 to Feb 23)'],
+['Machine learning','What a model is, train and test (Jan 5)','Regression, trees, boosting, metrics (Jan 6 to 11)','Calibration, SHAP, cost-based cutoffs, monitoring (Jan 12 to 16)'],
+['Data platforms','What Spark, Databricks and Snowflake are for (Jan 18 to 22)','PySpark, Delta tables, loading and querying (Jan 18 to 23)','Layered pipeline with quality checks, lineage and scheduling (Jan 20 to 23)'],
+['Experiments and causality','What an A/B test is (Jan 23)','Sample size, confidence intervals, pitfalls (Jan 24 to 25)','Diff-in-diff, uplift models, profit by targeting depth (Jan 26 to 30)'],
+['Deep learning and LLMs','What a neural network is (Jan 30 to 31)','Attention, how LLMs are trained, first API calls (Feb 1 to 3)','Prompting against a baseline, cost and quality trade-offs (Feb 4)'],
+['RAG, agents and evals','Chunk, embed, retrieve, answer (Feb 5)','Test sets, error analysis, tool use (Feb 6 to 9)','MCP server, injection tests, evals on every push (Feb 10 to 13)'],
+['Governance','What metadata and lineage are (Jan 21)','Model card, fairness check (Jan 16 to 21)','SR 26-2, DPDP, RBI FREE-AI, LLM risk controls (Feb 11 to 17)'],
+['Coding problems','Arrays and dictionaries (Dec 29 to Jan 2)','Pointers, stacks, binary search, trees (Jan 4 to 27)','Graphs, dynamic programming, timed sets (Feb 1 to 27)'],
+['Communication','One sentence per chart (Dec 29)','Two-minute pitch, one-page memo (Jan 17 to 30)','Cases, stories, five mocks (Jan 31 to Feb 27)']];
+const GUIDE=[
+['CS50 Python, Harvard','https://cs50.harvard.edu/python/weeks/','Lectures 0 to 4, 5 (testing), 6 (files), first half of 8 (classes)','Lecture 7 (regex) and 9, unless curious','Dec 23 to Jan 14'],
+['SQL Full Course, Data with Baraa (30 hours)',BA,'Query basics, filtering, joins, functions, CASE, window functions, subqueries, CTEs','Stored procedures, triggers, partitions, AI in SQL, warehouse project. It uses SQL Server, so LIMIT is TOP there','Dec 24 to Jan 2'],
+['pandas series, Corey Schafer',yt('Corey Schafer pandas tutorial playlist'),'Parts 1 to 10. Part 8, grouping, matters most','Part 11 for now','Dec 28 to 30'],
+['StatQuest, Josh Starmer','https://statquest.org/video-index/','The titles listed on each day, about 50 short videos','Anything in R, SVMs, t-SNE, LDA, AdaBoost','Dec 25 to Feb 4'],
+['Stat 110, Harvard (34 lectures)',S1,'Lectures 1, 4, 6, 9, first half of 11, and 29. Add 5 if Bayes is shaky','The rest. Lectures 2, 7 and 13 are useful extras if you have time','Jan 4 to 16'],
+['NeetCode',yt('NeetCode'),'The solution video for each problem, only after 20 minutes of trying','Hard problems, except the tree path sum','Dec 29 to Feb 17'],
+['PySpark Tutorial, freeCodeCamp (1 h 49)',SPK,'0:15 to 1:02:58','From 1:02:58: MLlib and an older Databricks','Jan 18 to 19'],
+['A/B testing crash course, freeCodeCamp',yt('freeCodeCamp Data Science Essentials Crash Course in A/B Testing with Case Study'),'Basics, Key Parameters, Hypotheses and Metrics, Designing, Analyzing in Python','Career and portfolio chapters at the end','Jan 23 to 24'],
+['Causal inference, Brady Neal','https://bradyneal.github.io/causal-inference-course','Week 2 (potential outcomes), first half of the diff-in-diff week','Proofs, causal discovery, deep IV','Jan 26 to 27'],
+['Neural networks, 3Blue1Brown','https://www.3blue1brown.com/topics/neural-networks','Chapters 1, 2, 3, 5 and 6','Chapter 4 (calculus) on the first pass','Jan 30 to Feb 1'],
+['Deep Dive into LLMs, Andrej Karpathy (3 h 31)',KAR,'All of it, over two days at 1.25x','Nothing','Feb 2 to 3'],
+['RAG From Scratch, freeCodeCamp (2 h 33)',RAG,'0:00 to 28:20. Then Routing at 52:07 if you have time','28:20 to 52:07 and everything after 59:08, until your basic version works','Feb 5'],
+['Agentic AI, Andrew Ng',AG,'All videos in Modules 1 to 5. Free to watch with an audit','Quizzes, labs and certificate, which need the paid plan','Feb 6 to 13'],
+['Evaluating Agentic Applications, DeepLearning.AI (15 h)',EV,'Module 1 videos, three judge videos in Module 3, two in Module 4','The rest, unless Project 3 finishes early','Feb 7 to 11'],
+['MCP with Anthropic, DeepLearning.AI',MCP,'Introduction to Creating an MCP Server','Remote deployment lessons','Feb 10'],
+['Docker crash course, TechWorld with Nana',yt('TechWorld with Nana Docker Crash Course for Absolute Beginners NEW'),'All of it','Her longer courses','Feb 12'],
+['Prefer Hindi? CampusX',yt('CampusX 100 Days of Machine Learning'),'"100 Days of Machine Learning" for the same topics as the StatQuest days','Do not follow both in full; use it when an English video does not land','Jan 5 to 12']];
+const PROJ=[
+['Will this person repay?','Loan default model, on Databricks. Ships Jan 16, pipeline added by Jan 23.',[
+['Data','<a href="'+KG+'">Give Me Some Credit</a>: 150,000 borrowers in one table'],
+['Must have','Logistic regression and LightGBM compared, a cutoff chosen by profit, SHAP reasons, calibration, three Delta tables with quality checks, model card, live app'],
+['Report','AUC on held-out data, expected loss at your cutoff against a simple rule, error rates by age group'],
+['They will ask','Why not just maximise AUC? Should a bank use age? What would a model validator attack first?'],
+['Stretch','Repeat it on <a href="https://www.kaggle.com/competitions/home-credit-default-risk">Home Credit</a>, which has several linked tables']]],
+['Who should get the offer?','Experiment readout and uplift model, on Snowflake. Ships Jan 30.',[
+['Data','Hillstrom email test: 64,000 customers, randomly assigned'],
+['Must have','Balance check, effect with a confidence interval, T-learner, Qini curve, profit by targeting depth, one-page memo'],
+['Report','Extra conversions per 1,000 people emailed, and profit against emailing everyone'],
+['They will ask','Why is a likely buyer not the best target? What if you could not randomise?'],
+['Stretch','Add an X-learner or a causal forest with EconML']]],
+['Ask the bank\'s documents','RAG and agent over filings and complaints. Ships Feb 13.',[
+['Data','<a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB complaints</a> and the JPMorganChase annual report, both public'],
+['Must have','TF-IDF baseline against an LLM, answers with page numbers, 40-question test set, three tools, MCP server, ten injection tests, evals on every push'],
+['Report','Right page in top five, share of supported answers before and after your fix, cost per 100 questions'],
+['They will ask','How do you know it is not making things up? What can the agent never do? What does it cost to run?'],
+['Stretch','A reranker, or a second filing to compare two banks']]]];
+const TEN=[
+'Python and pandas: CS50 Lectures 0 to 2 at 1.5x, then Corey Schafer Parts 2, 4 and 8. Solve Two Sum and Valid Anagram.',
+'SQL: joins, GROUP BY, CTEs. Fifteen questions from SQL 50.',
+'SQL window functions. Ten DataLemur questions, including the two card ones.',
+'Probability: Stat 110 Lectures 4 and 6, the Bayes video, ten puzzles. Then the StatQuest p-value and power videos.',
+'ML core: logistic regression, ROC, precision and recall, bias and variance, KNN, K-means.',
+'Trees, random forest, boosting. Train all of them on the loan data.',
+'Finish a small Project 1: cutoff by cost, SHAP, README on GitHub.',
+'LLMs: 3Blue1Brown Chapters 5 and 6, RAG From Scratch to 22:14, Agentic AI Module 1. Build a tiny RAG notebook.',
+'JPMC, behavioural and case: annual report letter, four stories, three recorded answers, one fraud case.',
+'Full mock, review, and one pass through the 70 questions. Sleep early.'];
+const QA=[['Probability and statistics',[
+['Expected flips to get two heads in a row?','6. Let E be the answer. After a tail you restart; after one head you need one more. E = 6 solves the equations. For heads then tails it is 4.'],
+['A test is 99% sensitive and 95% specific, and 1% are ill. P(ill | positive)?','About 17%. 0.0099 / (0.0099 + 0.0495). Most positives come from the large healthy group.'],
+['Expected rolls to see all six faces of a die?','14.7. Add 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1.'],
+['Break a stick at two random points. P(triangle)?','1/4. Every piece must be shorter than half the stick.'],
+['Expected maximum of two uniform(0,1) numbers?','2/3. The maximum has density 2x, and the integral of 2x² from 0 to 1 is 2/3.'],
+['Law of large numbers versus central limit theorem?','LLN: the average settles at the true mean. CLT: the error around it looks normal, with spread shrinking like 1/√n.'],
+['What is a p-value?','How often you would see data at least this extreme if there were no effect. It is not the chance that the null is true, nor the size of the effect.'],
+['Type I and Type II errors, and power?','Type I is a false alarm. Type II is a miss. Power is 1 minus the Type II rate, and it rises with sample size and effect size.'],
+['What does a 95% confidence interval mean?','If you repeated the study many times, about 95% of such intervals would contain the true value.'],
+['Which test when?','Two means: t-test. Two proportions with big samples: z-test. Counts in categories: chi-square. Skewed small samples: Mann-Whitney.'],
+['How do you handle many tests at once?','Bonferroni divides the threshold by the number of tests and is strict. Benjamini-Hochberg controls the share of false discoveries and is gentler.'],
+['Derive the best estimate of a coin\'s bias.','Likelihood is p^k(1−p)^(n−k). Take logs, set the derivative to zero, and get k/n.'],
+['Why divide by n − 1 in the sample variance?','The sample mean sits closer to the data than the true mean does, so dividing by n gives a value that is too small on average.'],
+['Correlation without causation, in banking?','People who get more offers also spend more, because the bank targets richer customers. Income drives both.'],
+['Simpson\'s paradox?','A trend in every group reverses when groups are combined, because the group sizes differ. Always check the breakdown.'],
+['What breaks when errors have unequal variance in OLS?','Coefficients stay unbiased, but standard errors are wrong. Use robust standard errors or weighted least squares.'],
+['Multicollinearity?','Predictors overlap, so individual coefficients become unstable. Prediction may be fine. Drop, combine or regularise.'],
+['Bayesian versus frequentist?','Bayesian: the parameter has a distribution you update with data. Frequentist: it is fixed, and the randomness is in the sample.'],
+['How do you know an A/B split was fair?','Check group sizes with a chi-square test (sample ratio mismatch), compare pre-test features, or run an A/A test.'],
+['How do you size an A/B test?','Choose the smallest effect worth detecting, the significance and the power. A rough rule per group is 16 × variance / effect².']]],
+['Machine learning',[
+['Bias versus variance?','Bias is error from a model that is too simple. Variance is error from one that chases noise. More complexity trades the first for the second.'],
+['L1 versus L2?','L1 adds absolute weights and can push some to exactly zero. L2 adds squared weights and shrinks them all smoothly.'],
+['KNN versus K-means?','KNN is supervised: it predicts from the nearest labelled points. K-means is unsupervised: it groups unlabelled points around k centres.'],
+['How does a tree choose a split?','It tries splits and keeps the one that lowers impurity most, by Gini or entropy, or variance for regression.'],
+['Bagging versus boosting?','Bagging trains trees independently on resampled data and averages, cutting variance. Boosting adds trees one by one to fix earlier errors, cutting bias.'],
+['Gradient boosting, step by step?','Start with a constant. Compute the gradient of the loss, fit a small tree to it, add a shrunken version, repeat, and stop when validation stops improving.'],
+['Which LightGBM settings matter?','Learning rate with number of trees, num_leaves for complexity, min_data_in_leaf against overfitting, and feature and row sampling.'],
+['Why not use squared error for logistic regression?','With the sigmoid it is not convex and learns slowly when confidently wrong. Log loss is convex and comes from maximum likelihood.'],
+['Precision or recall for fraud?','Usually recall first, because missed fraud is expensive, but with a precision floor so analysts and customers are not flooded with false alarms.'],
+['ROC-AUC versus PR-AUC?','With rare positives, ROC can look good because true negatives are plentiful. Precision-recall shows how many alerts are right.'],
+['What is calibration?','Among people given 10% risk, about 10% should default. Pricing and expected loss need it. Fix with Platt scaling or isotonic regression.'],
+['Ways to handle imbalance?','Better metric, moved threshold, class weights, careful resampling inside the training folds, or treating it as anomaly detection.'],
+['Why not use random splits on dated data?','You would train on the future. Split by time and test on later periods.'],
+['Give three examples of leakage.','A field filled in after default, scaling before splitting, and the same customer in both train and test.'],
+['How do you choose features?','Domain sense first, then remove near-duplicates, then check importance or L1, and confirm with cross-validation.'],
+['How do you treat missing values?','Ask why they are missing. Then impute with a median, add a missing flag, or let a tree model handle them.'],
+['How do you spot and fix overfitting?','Training score far above validation. Use a simpler model, regularisation, early stopping, more data or fewer features.'],
+['What does PCA do?','Finds directions of greatest variance and keeps the top few. Avoid it when you must explain individual features.'],
+['How do you choose k in K-means?','Elbow or silhouette, then check the groups are useful. It assumes round, similar-sized clusters and needs scaling.'],
+['Anomaly detection for fraud?','Isolation forest or autoencoders for new patterns, next to a supervised model for known ones.'],
+['SHAP versus built-in importance?','SHAP splits each prediction fairly across features, so it explains one customer. Built-in importance is global and favours features with many values.'],
+['Data drift versus concept drift?','Data drift: inputs change. Concept drift: the link to the outcome changes. For PSI, under 0.1 is usually stable and above 0.25 needs action.'],
+['Name fairness measures and the tension.','Equal approval rates, equal true-positive rates, equal calibration. When base rates differ you generally cannot satisfy them all.'],
+['How would you deploy and monitor a model?','Version it, test it, run in shadow, release gradually. Watch inputs, scores, outcomes, latency and complaints, with a rollback plan.'],
+['What does Adam add to gradient descent?','Momentum, plus a separate step size for each weight based on recent gradient sizes.']]],
+['GenAI and agents',[
+['What is a token?','A chunk of text, often part of a word. Cost, speed and context limits are all counted in tokens.'],
+['Self-attention in plain words?','Each word looks at the others, scores how relevant each one is, and mixes in their information according to those scores.'],
+['Encoder versus decoder?','Encoders read the whole text and suit classification and embeddings. Decoders predict the next token and suit generation.'],
+['Temperature and top-p?','Temperature flattens or sharpens the choice of next token. Top-p keeps only the likeliest tokens that sum to p. Use low values for extraction.'],
+['What is "lost in the middle"?','Models use the start and end of a long context better than the middle. Send less, and put key text at the edges.'],
+['How would you prompt for structured extraction?','State the task and fields, give a schema and two or three examples, allow null, and validate the output in code.'],
+['What is context engineering?','Deciding everything the model sees on each call: instructions, examples, retrieved text, tool results and history.'],
+['Describe RAG end to end.','Parse, chunk, embed and store. Then embed the question, retrieve, rerank, build the prompt, answer with sources, and evaluate.'],
+['How do you choose chunk size?','Small chunks match precisely but lose context; large ones add noise. Respect headings, overlap slightly, and test on your own questions.'],
+['Dense, sparse and hybrid search?','Dense matches meaning, sparse (BM25) matches exact words such as codes and names. Hybrid combines both; a reranker then sorts the best.'],
+['How do you evaluate RAG?','Separately: retrieval with recall@k, answers with faithfulness and correctness, on a fixed set of real questions.'],
+['Risks of an LLM as judge?','It can prefer long answers, the first option or its own style. Use a clear rubric and check agreement with human labels.'],
+['Why do models hallucinate, and what helps?','They predict plausible text. Ground them in sources, ask for citations, allow "I don\'t know", and check claims.'],
+['Prompting, RAG or fine-tuning?','Start with prompting. Add RAG when facts are missing or change. Fine-tune for consistent style, format or a narrow task at scale.'],
+['LoRA in a minute?','Freeze the model and train small low-rank matrices added to its weights. Far cheaper than full fine-tuning.'],
+['Workflow versus agent?','A workflow follows steps you fixed. An agent chooses its next step. Prefer a workflow when the steps are known.'],
+['How does tool calling work?','You describe the tools. The model returns a tool name and arguments, your code runs it, and the result goes back to the model.'],
+['What does MCP solve?','One standard way to connect AI apps to tools and data, so each pair does not need its own integration.'],
+['What do you measure for an agent?','Task success, right tool and arguments, number of steps, cost, latency and safety failures.'],
+['Direct versus indirect prompt injection?','Direct comes from the user. Indirect hides in a document or web page. Limit permissions, separate data from instructions, and require approval for risky actions.'],
+['Protecting personal data in a bank LLM app?','Send the minimum, redact, control access by role, log use, set retention limits, and use only approved models.'],
+['How do you cut cost and latency?','Shorter context, caching, a smaller model for easy cases, batching and streaming. Measure quality after each change.'],
+['How do you make structured output reliable?','Use a schema, validate every response, retry with the error message, and fall back to a person or a rule.'],
+['How do you monitor an LLM app live?','Trace each call, sample answers for review, track cost, latency, refusals and feedback, and turn failures into new tests.'],
+['Is a GenAI use case worth building?','Compare the value of time saved or errors avoided with running cost and risk. Start where a person checks the output and a baseline exists.']]]];
+
+/* ---------- state ---------- */
+const days=DAYS.map((d,i)=>{const [y,m,n]=d[0].split('-').map(Number);return{id:'d'+d[0].slice(5).replace('-',''),date:new Date(y,m-1,n),title:d[1],items:d[2],fin:d[3],phase:i<12?1:i<26?2:i<40?3:i<54?4:5}});
+const all=days.flatMap(d=>d.items),KEY='study-roadmap-v3';
+let rec={},sel=0,gh=null;
+try{rec=JSON.parse(localStorage.getItem(KEY))||{};gh=JSON.parse(localStorage.getItem(KEY+'-github'))}catch(e){}
+const on=(d,n)=>(rec[d]?.[n]||0)>0;
+const n0=new Date(),today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
+const tix=days.findIndex(d=>+d.date===+today);
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o);
+const cnt=d=>d.items.filter((_,i)=>on(d.id,i)).length;
+const mins=d=>d.items.reduce((a,x)=>a+x.m,0),hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+
+/* ---------- render ---------- */
+const cal=()=>{let h='';for(let p=1;p<=5;p++){const g=days.map((d,i)=>[d,i]).filter(x=>x[0].phase===p);
+ h+=`<div class="ph"><b>${PH[p-1][0]}</b><span>${PH[p-1][1]}</span></div><div class="wk">`;
+ if(p===1)h+=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')+'<span></span><span></span>';
+ h+=g.map(([d,i])=>{const c=cnt(d),n=d.items.length;return`<button type="button" data-i="${i}" class="c${p}${c===n?' full':''}${i===tix?' now':''}" aria-pressed="${i===sel}" aria-label="${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}: ${d.title}. ${c} of ${n} done">${d.date.getDate()}${c?`<i style="width:${c/n*100}%"></i>`:''}</button>`}).join('')+'</div>'}
+ $('cal').innerHTML=h};
+const NAMES={w:'Watch or read',b:'Build',p:'Practise'};
+const day=()=>{const d=days[sel];let h=`<div class="dh"><b>${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}</b><div><button class="btn" type="button" id="prev" ${sel?'':'disabled'}>Previous</button>${tix>=0&&sel!==tix?'<button class="btn main" type="button" id="goto">Today</button>':''}<button class="btn" type="button" id="next" ${sel<days.length-1?'':'disabled'}>Next</button></div></div><h2>${d.title}</h2><p class="small">Day ${sel+1} of ${days.length}, about ${hm(mins(d))}</p>`;
+ for(const k of 'wbp'){const g=d.items.map((x,i)=>[x,i]).filter(x=>x[0].k===k);if(!g.length)continue;
+  h+=`<h3>${NAMES[k]}</h3><ul>`+g.map(([x,i])=>{const yes=on(d.id,i),id=d.id+'-'+i;return`<li class="${yes?'done':''}"><input type="checkbox" id="${id}" data-n="${i}" ${yes?'checked':''}><div><label for="${id}">${x.t}</label>${x.l?.length?`<div class="parts">${x.l.map(a=>`<a href="${a[1]}">${a[0]}</a>`).join('')}</div>`:''}</div><span>${x.m} min</span></li>`}).join('')+'</ul>'}
+ h+=`<div class="fin"><b>Done when</b>${d.fin}</div>`;$('day').innerHTML=h;
+ if(sel)$('prev').onclick=()=>pick(sel-1);if(sel<days.length-1)$('next').onclick=()=>pick(sel+1);if($('goto'))$('goto').onclick=()=>pick(tix)};
+const stats=()=>{let c=0,m=0,t={dsa:0,sql:0,puz:0},a={dsa:0,sql:0,puz:0};days.forEach(d=>d.items.forEach((x,i)=>{const yes=on(d.id,i);if(yes){c++;m+=x.m}for(const k in t)if(x[k]){a[k]+=x[k];if(yes)t[k]+=x[k]}}));
+ $('pct').textContent=c?`${c} of ${all.length} items done, ${hm(m)} studied`:`${all.length} items over ${days.length} days, about ${Math.round(all.reduce((s,x)=>s+x.m,0)/60)} hours`;
+ $('bar').style.width=c/all.length*100+'%';
+ $('nums').innerHTML=`<span><b>${t.dsa}/${a.dsa}</b> coding</span><span><b>${t.sql}/${a.sql}</b> SQL</span><span><b>${t.puz}/${a.puz}</b> puzzles</span>`;
+ const end=tix<0?(today>days.at(-1).date?days.length:0):tix,late=days.map((d,i)=>[d,i]).filter(([d,i])=>i<end&&cnt(d)<d.items.length);
+ $('late').innerHTML=late.length?`<b>Still open from earlier days</b><div>${late.slice(0,6).map(([d,i])=>`<button class="btn" type="button" data-i="${i}">${fmt(d.date,{month:'short',day:'numeric'})}: ${d.items.length-cnt(d)} left</button>`).join('')}</div>${late.length>6?`<p class="small">and ${late.length-6} more days</p>`:''}`:''};
+const pick=(i,quiet)=>{sel=i;cal();day();if(!quiet)try{history.replaceState(null,'','#day-'+days[i].id.slice(1))}catch(e){}};
+const jump=e=>{const b=e.target.closest('[data-i]');if(b){pick(+b.dataset.i);if(innerWidth<861)$('day').scrollIntoView()}};
+$('cal').onclick=jump;$('late').onclick=jump;
+
+/* ---------- static sections ---------- */
+const row=(r,h)=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')}</tr>`;
+$('ladder').innerHTML=LADDER.map(r=>row(r,['Skill','Basic','Working level','Advanced'])).join('');
+$('guide').innerHTML=GUIDE.map(([n,u,...r])=>row([`<a href="${u}">${n}</a>`,...r],['Course','Watch','Skip','When'])).join('');
+$('pj').innerHTML=PROJ.map(([t,s,r])=>`<article class="pj"><div><h3>${t}</h3><p>${s}</p></div><dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></article>`).join('');
+$('ten').innerHTML=TEN.map((t,i)=>`<li><b>Day ${i+1}</b><span>${t}</span></li>`).join('');
+let q=0;$('qa').innerHTML=QA.map(([t,a])=>`<h3>${t}</h3><div class="cols">${a.map(x=>`<details><summary>${++q}. ${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>`).join('');
+const wh=[1,2,3,4,5].map(p=>days.filter(d=>d.phase===p).reduce((a,d)=>a+mins(d),0)/60),mx=Math.max(...wh);
+$('bars').innerHTML=wh.map((h,i)=>`<div><span>${PH[i][0]}</span><i style="width:${h/mx*100}%"></i><span>${Math.round(h)} h</span></div>`).join('');
+const fromHash=()=>{const m=/^#day-(\d{4})$/.exec(location.hash),i=m?days.findIndex(d=>d.id==='d'+m[1]):-1;return i};
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0)pick(i,1)});
+pick(fromHash()>=0?fromHash():tix>=0?tix:today>days.at(-1).date?days.length-1:0,1);stats();
+
+/* ---------- saving: this browser at once, then a secret gist if sync is on ----------
+   rec[day][item] is the time of the last change: positive = ticked, negative = unticked.
+   Merging two copies keeps the newest change for each item, so devices never undo each other. */
+const say=(t,bad)=>{$('save').textContent=t;$('save').classList.toggle('bad',!!bad);$('turnon').hidden=!!gh};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));return true}catch(e){return false}};
+const keepGh=()=>{try{gh?localStorage.setItem(KEY+'-github',JSON.stringify(gh)):localStorage.removeItem(KEY+'-github')}catch(e){}};
+const clean=o=>{const r={};for(const d in o||{})if(/^d\d{4}$/.test(d))for(const n in o[d])if(/^\d{1,2}$/.test(n)&&Number.isFinite(o[d][n]))(r[d]??={})[n]=o[d][n];return r};
+const newer=(a,b)=>{for(const d in a)for(const n in a[d])if(Math.abs(a[d][n])>Math.abs(b[d]?.[n]||0))return true;return false};
+const merge=o=>{for(const d in o)for(const n in o[d])if(Math.abs(o[d][n])>Math.abs(rec[d]?.[n]||0))(rec[d]??={})[n]=o[d][n]};
+const paint=()=>{cal();stats();progress();document.querySelectorAll('#day input').forEach(b=>{const v=on(days[sel].id,b.dataset.n);b.checked=v;b.closest('li').classList.toggle('done',v)})};
+const FILE='roadmap-ticks.json';
+let busy=false,again=false,rev=0,timer=0,fails=0,link='';
+const call=async(path,method,body)=>{const r=await fetch('https://api.github.com'+path,{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+gh.token,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status,making:method==='POST'});return r.json()};
+const payload=()=>({[FILE]:{content:JSON.stringify({about:'Study roadmap ticks. Positive number: ticked at that time. Negative: unticked.',updated:new Date().toISOString(),itemsDone:days.reduce((a,d)=>a+cnt(d),0),itemsTotal:all.length,ticks:rec},null,1)}});
+const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
+const sync=async()=>{clearTimeout(timer);if(!gh)return;if(busy){again=true;return}busy=true;again=false;const mine=gh;say('Saved on this device. Sending to GitHub...');
+ try{
+  if(!gh.id){for(let p=1;p<=5&&!gh.id;p++){const l=await call('/gists?per_page=100&page='+p);gh.id=l.filter(g=>g.files&&g.files[FILE]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0]?.id;if(l.length<100)break}
+   if(!gh.id)gh.id=(await call('/gists','POST',{description:'Study roadmap ticks',public:false,files:payload()})).id;keepGh()}
+  const g=await call('/gists/'+gh.id),f=g.files[FILE];link=/^https:\/\/gist\.github\.com\//.test(g.html_url)?g.html_url:'';
+  let there={};if(f){let j;try{j=JSON.parse(f.content)}catch(e){throw Object.assign(new Error(),{odd:true})}there=clean(j.ticks)}
+  merge(there);keep();paint();const sent=rev;
+  if(!f||newer(rec,there))await call('/gists/'+gh.id,'PATCH',{files:payload()});
+  if(rev!==sent)again=true;fails=0;panel();say('Saved to GitHub at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));
+ }catch(e){if(mine===gh&&gh){const s=e.status;
+  if(e.odd)say('The saved file on GitHub has been changed by hand and cannot be read. Ticks are kept on this device.',true);
+  else if(s===401)say('GitHub did not accept the token. It may have expired. Make a new one below. Ticks are kept on this device.',true);
+  else if(e.making&&(s===403||s===404))say('This token cannot write gists. Make one with the gist box ticked. Ticks are kept on this device.',true);
+  else if(s===404&&fails++<2){gh.id='';keepGh();again=true}
+  else{fails++;say('Could not reach GitHub. Ticks are kept on this device and will be sent when it answers.',true);later(Math.min(20000*fails,300000))}}}
+ busy=false;if(again)later(300)};
+const saved=()=>{rev++;const ok=keep();paint();if(!ok)say('This browser is blocking storage, so ticks may be lost. Turn off private browsing.',true);else if(gh){say('Saved on this device. Sending to GitHub...');later(2000)}else say('Saved in this browser only.')};
+$('day').onchange=e=>{const n=e.target.dataset.n;if(n===undefined)return;const d=days[sel].id,t=Math.max(Date.now(),Math.abs(rec[d]?.[n]||0)+1);(rec[d]??={})[n]=e.target.checked?t:-t;saved()};
+const panel=()=>{$('off').hidden=!!gh;$('conn').hidden=!gh;$('gist').hidden=!link;if(link)$('gist').href=link};
+$('off').onsubmit=e=>{e.preventDefault();const t=$('token').value.trim();if(!t)return;$('token').value='';gh={token:t,id:''};fails=0;keepGh();panel();sync()};
+$('stop').onclick=()=>{gh=null;link='';clearTimeout(timer);keepGh();panel();say('Sync is off. Ticks are saved in this browser only.')};
+$('down').onclick=()=>{const a=document.createElement('a'),n=new Date();a.href=URL.createObjectURL(new Blob([payload()[FILE].content],{type:'application/json'}));a.download=`roadmap-ticks-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('up').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=clean(JSON.parse(await f.text()).ticks);if(!Object.keys(o).length)throw 0;merge(o);saved()}catch(x){say('That file is not a roadmap backup. Nothing was changed.',true)}e.target.value=''};
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{merge(clean(JSON.parse(e.newValue)));paint()}catch(x){}}});
+addEventListener('online',sync);document.addEventListener('visibilitychange',sync);
+navigator.storage?.persist?.().catch(()=>{});
+
+/* ---------- progress ---------- */
+const key=t=>{const d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const progress=()=>{const per={};let m=0;days.forEach(d=>d.items.forEach((x,i)=>{const t=rec[d.id]?.[i]||0;if(t>0){m+=x.m;per[key(t)]=(per[key(t)]||0)+x.m}}));
+ const last=today>days.at(-1).date?days.length-1:tix,plan=days.slice(0,last+1).reduce((a,d)=>a+mins(d),0),h=x=>(x/60).toFixed(1).replace('.0','');
+ const back=k=>new Date(today.getFullYear(),today.getMonth(),today.getDate()-k);let s=0;for(let k=per[key(today)]?0:1;per[key(back(k))];k++)s++;
+ const full=days.filter(d=>cnt(d)===d.items.length).length,open=days.slice(0,Math.max(last,0)).reduce((a,d)=>a+d.items.length-cnt(d),0);
+ $('figs').innerHTML=[[h(m)+' h','studied, of '+h(plan)+' h planned by tonight'],[s,s===1?'day in a row':'days in a row'],[full,'of '+days.length+' days fully done'],[open,open===1?'item open from earlier days':'items open from earlier days']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('phb').innerHTML=[1,2,3,4,5].map(p=>{const g=days.filter(d=>d.phase===p),a=g.reduce((s,d)=>s+mins(d),0),b=g.reduce((s,d)=>s+d.items.reduce((q,x,i)=>q+(on(d.id,i)?x.m:0),0),0),c=Math.round(b/a*100);return`<div><span>${PH[p-1][0]}</span><u><i style="width:${c}%"></i></u><span>${c}%</span></div>`}).join('');
+ const L=Array.from({length:14},(_,k)=>back(13-k)),mx=Math.max(240,...L.map(d=>per[key(d)]||0));
+ $('hist').innerHTML=L.map(d=>{const v=per[key(d)]||0;return`<div title="${fmt(d,{month:'short',day:'numeric'})}: ${hm(v)}"><span>${v?h(v):''}</span><i style="height:${v/mx*110}px"></i><small>${d.getDate()}</small></div>`}).join('')};
+panel();progress();if(gh)sync();else say(keep()?'Saved in this browser only.':'This browser is blocking storage, so ticks may be lost. Turn off private browsing.',!keep());
+
+}
+</script>
+</body>
+</html>
