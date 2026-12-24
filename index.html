@@ -53,6 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .wk button.full::after{content:"";position:absolute;right:5px;top:6px;width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg)}
 .wk button u{position:absolute;left:6px;top:7px;width:8px;height:8px;border-radius:50%;background:currentColor}
 .core{font:600 13px/1 Inter,sans-serif;color:var(--on2);background:var(--p4);border-radius:4px;padding:3px 7px;margin-left:8px;white-space:nowrap}
+.wk .fire{position:absolute;right:-4px;top:-6px;width:18px;height:21px;z-index:1;pointer-events:none}.wk button{overflow:visible}.wk button i{border-radius:0 0 5px 5px}.mark{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 0}.mark[hidden]{display:none}.mark .fire{width:24px;height:28px;flex:none}
 .wk button.now{box-shadow:inset 0 0 0 3px var(--hot)}.wk button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 .day{border-top:3px solid var(--ink);padding-top:16px}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.dh div{display:flex;gap:8px}
@@ -68,7 +69,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </style>
 <main>
 <section class="band" id="plan"><div class="in plan">
-<div><div id="cal"></div><p class="small" style="margin-top:14px">The colour gets stronger as the level rises from basic to advanced. The orange outline is today. A small dot means that day's Striver videos are done.</p><div class="late" id="late"></div></div>
+<div><div id="cal"></div><p class="small" style="margin-top:14px">The colour gets stronger as the level rises from basic to advanced. The orange outline is today. A tick means the main plan is done. A fire means everything is done, Striver videos included. A dot means only the Striver videos are.</p><div class="late" id="late"></div></div>
 <div class="day" id="day" aria-live="polite"></div>
 </div></section>
 
@@ -1001,19 +1002,22 @@ const cnt=d=>d.items.filter((_,i)=>on(d.id,i)).length;
 const mins=d=>d.items.reduce((a,x)=>a+x.m,0),hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 
 /* ---------- render ---------- */
+const FIRE='<svg class="fire" viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff6a1a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" d="M12.6 1.4c.9 4.2 7.9 7.6 7.9 15.1 0 5.6-3.8 9.6-8.6 9.6S3.4 22.300 3.400 17.100c0-3.700 2-6 3.500-8.100.6 1.500 1.300 2.400 2.500 3C8.900 7.600 10 3.700 12.600 1.400z"/><path fill="#ffd23f" d="M12.200 13.200c.5 2.300 3.900 3.700 3.900 7.200 0 2.500-1.800 4.200-4.100 4.200s-4.100-1.700-4.100-4.100c0-1.800.9-2.900 1.700-3.800.3.700.7 1.100 1.200 1.400 0-2 .3-3.600 1.400-4.900z"/></svg>';
+const exDone=d=>(EXTRA[d.id]||[]).every(n=>on('s',n)),mainDone=d=>cnt(d)===d.items.length,isFire=d=>mainDone(d)&&exDone(d);
+const mark=()=>{const d=days[sel],e=$('mark'),l=(EXTRA[d.id]||[]).filter(n=>!on('s',n)).length;e.innerHTML=isFire(d)?FIRE+'<span>Everything done for this day.</span>':mainDone(d)?`<span>Main plan done. ${l} Striver ${l===1?'video':'videos'} left to turn the tick into a fire.</span>`:'';e.hidden=!e.innerHTML};
 const cal=()=>{let h='';for(let p=1;p<=5;p++){const g=days.map((d,i)=>[d,i]).filter(x=>x[0].phase===p);
  h+=`<div class="ph"><b>${PH[p-1][0]}</b><span>${PH[p-1][1]}</span></div><div class="wk">`;
  if(p===1)h+=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')+'<span></span><span></span>';
- h+=g.map(([d,i])=>{const c=cnt(d),n=d.items.length;return`<button type="button" data-i="${i}" class="c${p}${c===n?' full':''}${i===tix?' now':''}" aria-pressed="${i===sel}" aria-label="${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}: ${d.title}. ${c} of ${n} done">${d.date.getDate()}${EXTRA[d.id]&&EXTRA[d.id].every(n=>on('s',n))?'<u></u>':''}${c?`<i style="width:${c/n*100}%"></i>`:''}</button>`}).join('')+'</div>'}
+ h+=g.map(([d,i])=>{const c=cnt(d),n=d.items.length;return`<button type="button" data-i="${i}" class="c${p}${c===n&&!isFire(d)?' full':''}${i===tix?' now':''}" aria-pressed="${i===sel}" aria-label="${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}: ${d.title}. ${c} of ${n} done${isFire(d)?', everything finished':EXTRA[d.id]&&exDone(d)?', Striver videos finished':''}">${d.date.getDate()}${isFire(d)?FIRE:EXTRA[d.id]&&exDone(d)&&c<n?'<u></u>':''}${c?`<i style="width:${c/n*100}%"></i>`:''}</button>`}).join('')+'</div>'}
  $('cal').innerHTML=h};
 const vm=l=>l.reduce((a,n)=>a+VID[n-1][2]/90,0),clock=t=>(t>=3600?Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0'):Math.floor(t/60))+':'+String(t%60).padStart(2,'0');
 let uidn=0;const vrow=n=>{const v=VID[n-1],yes=on('s',n),id='v'+n+'-'+(++uidn);return`<li class="${yes?'done':''}"><input type="checkbox" id="${id}" data-v="${n}" ${yes?'checked':''}><div><label for="${id}">${v[1]}</label>${v[3]?'<em class="core">Core</em>':''}<div class="parts"><a href="${vu(n)}" target="_blank" rel="noopener">Watch, ${clock(v[2])}</a></div></div><span>${Math.max(1,Math.round(v[2]/90))} min</span></li>`};
 const NAMES={w:'Watch or read',b:'Build',p:'Practise'};
-const day=()=>{const d=days[sel];let h=`<div class="dh"><b>${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}</b><div><button class="btn" type="button" id="prev" ${sel?'':'disabled'}>Previous</button>${tix>=0&&sel!==tix?'<button class="btn main" type="button" id="goto">Today</button>':''}<button class="btn" type="button" id="next" ${sel<days.length-1?'':'disabled'}>Next</button></div></div><h2>${d.title}</h2><p class="small">Day ${sel+1} of ${days.length}, about ${hm(mins(d))}</p>`;
+const day=()=>{const d=days[sel];let h=`<div class="dh"><b>${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}</b><div><button class="btn" type="button" id="prev" ${sel?'':'disabled'}>Previous</button>${tix>=0&&sel!==tix?'<button class="btn main" type="button" id="goto">Today</button>':''}<button class="btn" type="button" id="next" ${sel<days.length-1?'':'disabled'}>Next</button></div></div><h2>${d.title}</h2><p class="small">Day ${sel+1} of ${days.length}, about ${hm(mins(d))}</p><p id="mark" class="mark" role="status" hidden></p>`;
  for(const k of 'wbp'){const g=d.items.map((x,i)=>[x,i]).filter(x=>x[0].k===k);if(!g.length)continue;
   h+=`<h3>${NAMES[k]}</h3><ul>`+g.map(([x,i])=>{const yes=on(d.id,i),id=d.id+'-'+i;return`<li class="${yes?'done':''}"><input type="checkbox" id="${id}" data-n="${i}" ${yes?'checked':''}><div><label for="${id}">${x.t}</label>${x.l?.length?`<div class="parts">${x.l.map(a=>`<a href="${a[1]}">${a[0]}</a>`).join('')}</div>`:''}</div><span>${x.m} min</span></li>`}).join('')+'</ul>'}
  const ex=EXTRA[d.id];if(ex)h+=`<h3>Extra: Striver A2Z</h3><p class="small">${ex.length} ${ex.length===1?'video':'videos'}, about ${hm(Math.round(vm(ex)))} at 1.5x. Short of time? Watch only the ones marked Core.</p><ul>${ex.map(vrow).join('')}</ul>`;
- h+=`<div class="fin"><b>Done when</b>${d.fin}</div>`;$('day').innerHTML=h;
+ h+=`<div class="fin"><b>Done when</b>${d.fin}</div>`;$('day').innerHTML=h;mark();
  if(sel)$('prev').onclick=()=>pick(sel-1);if(sel<days.length-1)$('next').onclick=()=>pick(sel+1);if($('goto'))$('goto').onclick=()=>pick(tix)};
 const stats=()=>{let c=0,m=0,t={dsa:0,sql:0,puz:0},a={dsa:0,sql:0,puz:0};days.forEach(d=>d.items.forEach((x,i)=>{const yes=on(d.id,i);if(yes){c++;m+=x.m}for(const k in t)if(x[k]){a[k]+=x[k];if(yes)t[k]+=x[k]}}));
  $('pct').textContent=c?`${c} of ${all.length} items done, ${hm(m)} studied`:`${all.length} items over ${days.length} days, about ${Math.round(all.reduce((s,x)=>s+x.m,0)/60)} hours`;
@@ -1047,7 +1051,7 @@ const keepGh=()=>{try{gh?localStorage.setItem(KEY+'-github',JSON.stringify(gh)):
 const clean=o=>{const r={};for(const d in o||{})if(/^d\d{4}$/.test(d))for(const n in o[d])if(/^\d{1,2}$/.test(n)&&Number.isFinite(o[d][n]))(r[d]??={})[n]=o[d][n];for(const n in o?.s||{})if(/^\d{1,3}$/.test(n)&&n>0&&n<=VID.length&&Number.isFinite(o.s[n]))(r.s??={})[n]=o.s[n];return r};
 const newer=(a,b)=>{for(const d in a)for(const n in a[d])if(Math.abs(a[d][n])>Math.abs(b[d]?.[n]||0))return true;return false};
 const merge=o=>{for(const d in o)for(const n in o[d])if(Math.abs(o[d][n])>Math.abs(rec[d]?.[n]||0))(rec[d]??={})[n]=o[d][n]};
-const paint=()=>{cal();stats();progress();striver();document.querySelectorAll('#day input,#striver input').forEach(b=>{const v=b.dataset.v?on('s',b.dataset.v):on(days[sel].id,b.dataset.n);b.checked=v;b.closest('li').classList.toggle('done',v)})};
+const paint=()=>{cal();mark();stats();progress();striver();document.querySelectorAll('#day input,#striver input').forEach(b=>{const v=b.dataset.v?on('s',b.dataset.v):on(days[sel].id,b.dataset.n);b.checked=v;b.closest('li').classList.toggle('done',v)})};
 const FILE='roadmap-ticks.json';
 let busy=false,again=false,rev=0,timer=0,fails=0,link='';
 const call=async(path,method,body)=>{const r=await fetch('https://api.github.com'+path,{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+gh.token,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status,making:method==='POST'});return r.json()};
@@ -1097,7 +1101,7 @@ const progress=()=>{const per={};let m=0;days.forEach(d=>d.items.forEach((x,i)=>
  const last=today>days.at(-1).date?days.length-1:tix,plan=days.slice(0,last+1).reduce((a,d)=>a+mins(d)+vm(EXTRA[d.id]||[]),0),h=x=>(x/60).toFixed(1).replace('.0','');
  const back=k=>new Date(today.getFullYear(),today.getMonth(),today.getDate()-k);let s=0;for(let k=per[key(today)]?0:1;per[key(back(k))];k++)s++;
  const full=days.filter(d=>cnt(d)===d.items.length).length,open=days.slice(0,Math.max(last,0)).reduce((a,d)=>a+d.items.length-cnt(d),0);
- $('figs').innerHTML=[[h(m)+' h','studied, of '+h(plan)+' h planned by tonight'],[s,s===1?'day in a row':'days in a row'],[full,'of '+days.length+' days fully done'],[open,open===1?'item open from earlier days':'items open from earlier days']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('figs').innerHTML=[[h(m)+' h','studied, of '+h(plan)+' h planned by tonight'],[s,s===1?'day in a row':'days in a row'],[full,'of '+days.length+' days ticked, '+days.filter(isFire).length+' on fire'],[open,open===1?'item open from earlier days':'items open from earlier days']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('phb').innerHTML=[1,2,3,4,5].map(p=>{const g=days.filter(d=>d.phase===p),a=g.reduce((s,d)=>s+mins(d),0),b=g.reduce((s,d)=>s+d.items.reduce((q,x,i)=>q+(on(d.id,i)?x.m:0),0),0),c=Math.round(b/a*100);return`<div><span>${PH[p-1][0]}</span><u><i style="width:${c}%"></i></u><span>${c}%</span></div>`}).join('');
  const L=Array.from({length:14},(_,k)=>back(13-k)),mx=Math.max(240,...L.map(d=>per[key(d)]||0));
  $('hist').innerHTML=L.map(d=>{const v=per[key(d)]||0;return`<div title="${fmt(d,{month:'short',day:'numeric'})}: ${hm(Math.round(v))}"><span>${v?h(v):''}</span><i style="height:${v/mx*110}px"></i><small>${d.getDate()}</small></div>`}).join('')};
