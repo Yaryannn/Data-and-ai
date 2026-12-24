@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 <div><h1>JPMC Data and AI roadmap</h1><p>Wednesday, Dec 23 to Sunday, Feb 28. It starts from zero, teaches mainly through free videos, and tells you which part of each one to watch.</p></div>
 <div><div id="pct">Nothing ticked yet</div><div class="meter"><i id="bar"></i></div><div class="nums" id="nums"></div><div id="save" role="status"></div><a href="#sync" id="turnon" hidden>Turn on GitHub sync</a></div>
 </div></header>
-<nav class="links scroll" aria-label="Sections"><a href="#day">Day plan</a><a href="#progress">My progress</a><a href="#start">Read first</a><a href="#climb">Basic to advanced</a><a href="#videos">Video guide</a><a href="#projects">Projects</a><a href="#early">10-day fast track</a><a href="#bank">70 questions</a></nav>
+<nav class="links scroll" aria-label="Sections"><a href="#day">Day plan</a><a href="#progress">My progress</a><a href="#striver">Striver A2Z</a><a href="#start">Read first</a><a href="#climb">Basic to advanced</a><a href="#videos">Video guide</a><a href="#projects">Projects</a><a href="#early">10-day fast track</a><a href="#bank">70 questions</a></nav>
 
 <style>
 .plan{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:28px 48px;align-items:start}
@@ -51,6 +51,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .c1{background:var(--p1)}.c2{background:var(--p2)}.c3{background:var(--p3)}.wk .c4{background:var(--p4);color:var(--on2)}.wk .c5{background:var(--p5);color:var(--on2)}
 .wk button i{position:absolute;left:0;bottom:0;height:5px;background:var(--hot)}
 .wk button.full::after{content:"";position:absolute;right:5px;top:6px;width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.wk button u{position:absolute;left:6px;top:7px;width:8px;height:8px;border-radius:50%;background:currentColor}
+.core{font:600 13px/1 Inter,sans-serif;color:var(--on2);background:var(--p4);border-radius:4px;padding:3px 7px;margin-left:8px;white-space:nowrap}
 .wk button.now{box-shadow:inset 0 0 0 3px var(--hot)}.wk button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 .day{border-top:3px solid var(--ink);padding-top:16px}
 .dh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.dh div{display:flex;gap:8px}
@@ -66,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </style>
 <main>
 <section class="band" id="plan"><div class="in plan">
-<div><div id="cal"></div><p class="small" style="margin-top:14px">The colour gets stronger as the level rises from basic to advanced. The orange outline is today.</p><div class="late" id="late"></div></div>
+<div><div id="cal"></div><p class="small" style="margin-top:14px">The colour gets stronger as the level rises from basic to advanced. The orange outline is today. A small dot means that day's Striver videos are done.</p><div class="late" id="late"></div></div>
 <div class="day" id="day" aria-live="polite"></div>
 </div></section>
 
@@ -100,28 +102,45 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </div></section>
 
 <style>
+.vl{list-style:none;margin:0;padding:0}.vl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}.vl input{width:22px;height:22px;margin:1px 0 0;accent-color:light-dark(#0b5d63,#69b3b7)}.vl label{font-weight:500;cursor:pointer}.vl li>span{font-size:14px;color:var(--soft);white-space:nowrap}.vl li.done label{color:var(--soft);text-decoration:line-through}
+#sbar u{display:block;height:20px;background:var(--rule);border-radius:3px;overflow:hidden}#sbar i{border-radius:0}#sall details{border-bottom:1px solid var(--rule)}#sall summary{min-height:44px;padding:10px 0;font-weight:500;cursor:pointer}
+</style>
+<section class="band" id="striver"><div class="in">
+<h2>Striver A2Z, as a daily extra</h2>
+<p>310 of the 315 videos are spread from Dec 25 to Feb 26. The order follows your coding topics, so arrays come before trees, and trees before graphs. Times are at 1.5x and cover watching only.</p>
+<div class="figs" id="sfig"></div>
+<div class="two">
+<div><h3>Done in each topic</h3><div class="bars" id="sbar"></div></div>
+<div><h3>Continue from here</h3><ul class="vl" id="snext"></ul><button class="btn" type="button" id="refresh" style="margin-top:12px">Show the next five</button></div>
+</div>
+<h3 style="margin:30px 0 4px">All 315 videos</h3>
+<p>Core marks the 118 videos closest to what this role is likely to test. The rest go deeper than the easy and medium problems candidates report.</p>
+<div id="sall"></div>
+</div></section>
+
+<style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.two h3{margin-bottom:6px}.two p:last-child{margin:0}
 .bars{display:grid;gap:8px;margin-top:8px}.bars div{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:20px;background:var(--p4);border-radius:3px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:112px minmax(0,1fr) 56px}}
 </style>
-<section class="band" id="start"><div class="in">
+<section class="band wash" id="start"><div class="in">
 <h2>Read this first</h2>
 <div class="two">
 <div><h3>Find out your selection date tonight</h3><p>The JD asks for June 2027 graduates, fills seats on a rolling basis and gives no start date. An academic internship for that batch could begin, or interview, before Feb 28. Ask your Practice School office. If you have under three weeks, switch to the <a href="#early">10-day fast track</a>.</p></div>
 <div><h3>Check the four hard filters</h3><p>Bachelor's or dual degree in a quantitative or technical field, June 2027 graduation, CGPA of 7 or more, and no active backlogs. No amount of prep gets around these.</p></div>
-<div><h3>How many hours this needs</h3><p>I assumed 6 hours a day until Jan 3, then 4 on weekdays and 7 on weekend days. Every item shows its minutes, so you can see what to cut if you have less.</p><div class="bars" id="bars"></div></div>
-<div><h3>If you fall behind</h3><p>Do the Practise block first, then Build, then Watch. Watch at 1.25x or 1.5x once a teacher's style is familiar. Leave Sundays' last hour free to clear old items; the calendar shows how much of each day is done.</p><p>Try each coding problem for 20 minutes before you open the solution video. Write three lines a day in your GitHub log: learned, built, stuck.</p></div>
+<div><h3>How many hours this needs</h3><p>I assumed 6 hours a day until Jan 3, then 4 on weekdays and 7 on weekend days. Every item shows its minutes, so you can see what to cut if you have less. The Striver videos come on top of this: about 65 minutes on weekdays and 85 on weekend days, at 1.5x.</p><div class="bars" id="bars"></div></div>
+<div><h3>If you fall behind</h3><p>Drop the Striver videos not marked Core first. After that, do the Practise block first, then Build, then Watch. Watch at 1.25x or 1.5x once a teacher's style is familiar. Leave Sundays' last hour free to clear old items; the calendar shows how much of each day is done.</p><p>Try each coding problem for 20 minutes before you open the solution video. Write three lines a day in your GitHub log: learned, built, stuck.</p></div>
 <div><h3>What reported interviews tested</h3><p>Candidates describe an online assessment, a recorded HireVue and a set of 30 to 45 minute rounds: behavioural, technical and a case. Reported questions include KNN versus K-means, precision and recall on imbalanced data, a Bayes problem, Decode Ways and a binary-tree path sum. Sources: <a href="https://www.fastprep.io/experience/2021-2026-jpmorgan-chase-data-ai-intern-oa-interviews-6-experiences-3y3vmqvy0l">FastPrep</a>, <a href="https://www.glassdoor.com/Interview/JPMorganChase-Data-Science-and-AI-Summer-Analyst-Interview-Questions-EI_IE5224839.0,13_KO14,48.htm">Glassdoor</a>. Most reports are from US programs.</p></div>
 <div><h3>What "advanced" means here</h3><p>By Feb 28 you should be a strong intern candidate: solid basics, three projects you can defend, and working knowledge of agents, evals and governance. You will not be an expert in every tool, and you should say so in interviews when asked.</p></div>
 </div></div></section>
 
-<section class="band wash" id="climb"><div class="in">
+<section class="band" id="climb"><div class="in">
 <h2>How each skill climbs from basic to advanced</h2>
 <p>Nothing assumes you know it already. Each skill starts on the left and the later steps use what came before.</p>
 <table class="stack"><thead><tr><th>Skill</th><th>Basic</th><th>Working level</th><th>Advanced</th></tr></thead><tbody id="ladder"></tbody></table>
 </div></section>
 
-<section class="band" id="videos"><div class="in">
+<section class="band wash" id="videos"><div class="in">
 <h2>What to watch, and what to skip</h2>
 <p>One main course per topic. Long courses have large parts you don't need for this role, so follow the Watch column and ignore the rest.</p>
 <p class="small">StatQuest, Corey Schafer, NeetCode and some other links open a YouTube search for the exact title, because I could not confirm the direct link. Pick the result from the named channel.</p>
@@ -129,21 +148,21 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 </div></section>
 
 <style>.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px 48px;padding:26px 0;border-top:1px solid var(--rule)}.pj p:last-child{margin:0}.pj dl{margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;font-size:15px}.pj dt{color:var(--soft)}.pj dd{margin:0}@media(max-width:760px){.pj,.pj dl{grid-template-columns:minmax(0,1fr)}.pj dl{gap:2px}.pj dd{margin-bottom:10px}}</style>
-<section class="band wash" id="projects"><div class="in">
+<section class="band" id="projects"><div class="in">
 <h2>Three projects, each finished before the next starts</h2>
 <p>I swapped the first project to a smaller, single-table dataset so you can finish it as a beginner. The harder version is listed as the stretch.</p>
 <div id="pj"></div>
 </div></section>
 
 <style>.ten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}.ten li{padding:14px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}.ten b{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:19px;color:var(--teal)}@media(max-width:760px){.ten{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band" id="early"><div class="in">
+<section class="band wash" id="early"><div class="in">
 <h2>If the interview is close: the 10-day fast track</h2>
 <p>Use this instead of the daily plan when your assessment or interview is less than three weeks away. Allow 7 to 8 hours a day.</p>
 <ol class="ten" id="ten"></ol>
 </div></section>
 
 <style>.qa h3{margin:26px 0 6px}.qa details{border-bottom:1px solid var(--rule)}.qa summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500}.qa details p{padding-bottom:12px;margin:0;color:var(--soft)}.cols{columns:2;column-gap:48px}.cols details{break-inside:avoid}@media(max-width:860px){.cols{columns:1}}</style>
-<section class="band wash qa" id="bank"><div class="in">
+<section class="band qa" id="bank"><div class="in">
 <h2>70 questions, with short answers</h2>
 <p>Say your answer aloud first, in 60 to 90 seconds, then open it. Add an example from your own project to every ML and GenAI answer.</p>
 <div id="qa"></div>
@@ -156,6 +175,329 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 {
 const $=i=>document.getElementById(i),yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* ---------- Striver A2Z playlist ---------- */
+const TOP=["Basics, recursion, sorting", "Arrays", "Sliding window", "Stack and queue", "Binary search", "Linked list", "Trees and BST", "Greedy", "Graphs, part 1", "Dynamic programming", "Graphs, part 2", "Maths"];
+/* [YouTube id, title, seconds, core for this role, topic]; position in the list = its number in the playlist */
+const VID=[
+["0bHoB32fuj0","Don't watch my A2Z DSA Course",504,0,0],
+["h3uDCJ5mvgw","How to Set Up VS Code for DSA (C++)",531,0,-1],
+["EAR7De6Goz4","C++ Basics in One Shot",5187,0,-1],
+["FPu9Uld7W-E","Time and Space Complexity",2116,1,0],
+["tNm_NNSB3_w","Solve any Pattern Question: 22 Patterns in 1 Shot",4926,0,0],
+["RRVYpIET_RU","Complete C++ STL in 1 Video",4057,0,-1],
+["1xNbjMdbjug","Basic Maths for DSA, Euclidean Algorithm",3800,0,0],
+["yVdKa8dnKiE","Recursion 1. Introduction to Recursion",1366,1,0],
+["un6PLygfXrA","Recursion 2. Problems on Recursion",1324,1,0],
+["69ZCDFy-OUo","Recursion 3. Parameterised and Functional Recursion",1094,0,0],
+["twuC1F6gLI8","Recursion 4. Problems on Functional Recursion",1188,1,0],
+["kvRjNm4rVBE","Recursion 5. Multiple Recursion Calls",1005,1,0],
+["KEs5UyBJ39g","Hashing: Maps, Collisions, Time Complexity",3606,1,0],
+["HGk_ypEuS24","Sorting, Part 1: Selection, Bubble, Insertion",2624,0,0],
+["ogjf7ORKfd8","Merge Sort",2983,1,0],
+["WIrA4YexLRQ","Quick Sort For Beginners",2117,0,0],
+["37E9ckMDdTk","Second Largest Element, Remove Duplicates from Sorted Array",2606,1,1],
+["wvcQg43_V8U","Rotate Array by K, Union and Intersection, Move Zeros",4397,1,1],
+["bYWLJb3vCWY","Element That Appears Once, Missing Number, Max Consecutive Ones",2280,1,1],
+["frf7qxiN2qU","Longest Subarray with Sum K",2502,1,1],
+["UXDSeD9mN-k","2 Sum Problem",1100,1,1],
+["tp8JIuCXBaU","Sort an Array of 0s, 1s and 2s",1507,1,1],
+["nP_ns3uSh80","Majority Element I",1093,1,1],
+["AHZpyENo7k4","Kadane's Algorithm: Maximum Subarray Sum",1209,1,1],
+["excAOvwF_Wk","DP 35. Best Time to Buy and Sell Stock",551,1,1],
+["h4aBagy4Uok","Rearrange Array Elements by Sign",1297,0,1],
+["JDOXKqF60RQ","Next Permutation",1695,0,1],
+["cHrH9CQ8pmY","Leaders in an Array",713,1,1],
+["oO5uLE7EUlM","Longest Consecutive Sequence",1391,1,1],
+["N0MgLvceX7M","Set Matrix Zeroes",1807,1,1],
+["Z0R2u6gd3GU","Rotate Matrix/Image by 90 Degrees",1067,1,1],
+["3Zv-s9UUrFM","Spiral Traversal of a Matrix",993,1,1],
+["xvNwoz-ufXA","Count Subarray sum Equals K",1449,1,1],
+["bR7mQgwQ_o8","Pascal Triangle",1605,0,1],
+["vwZj1K0e9U8","Majority Element II",1618,0,1],
+["DhFh8Kw7ymk","3 Sum",2305,1,1],
+["eD95WRfh81c","4 Sum",1727,0,1],
+["eZr-6p0B7ME","Number of Subarrays with xor K",1495,0,1],
+["IexN60k62jo","Merge Overlapping Intervals",1355,1,1],
+["n7uwj04E0I4","Merge Sorted Arrays Without Extra Space",1967,0,1],
+["2D0D8HE6uak","Find the Missing and Repeating Number",2544,0,1],
+["AseUmwVNaoY","Count Inversions in an Array",1457,0,1],
+["0e4bZaP3MDI","Reverse Pairs",1946,0,1],
+["hnswaLJvr6g","Maximum Product Subarray",1227,0,1],
+["MHf6awe89xw","BS-1. Binary Search Introduction",2007,1,4],
+["6zhGS79oQ4k","BS-2. Implement Lower Bound and Upper Bound",1946,1,4],
+["hjR1IYVx9lY","BS-3. First and Last Occurrences in Array",1528,1,4],
+["5qGrJbHhqFs","BS-4. Search Element in Rotated Sorted Array - I",998,1,4],
+["w2G2W8l__pc","BS-5. Search in Rotated Sorted Array II",764,0,4],
+["nhEMDKMB44g","BS-6. Minimum in Rotated Sorted Array",1028,1,4],
+["jtSiWTPLwd0","BS-7. Find out how many times array has been rotated",301,0,4],
+["AZOmHuHadxQ","BS-8. Single Element in Sorted Array",1336,0,4],
+["cXxmbemS6XM","BS-9. Find Peak Element",1973,1,4],
+["Bsv3FPUX_BA","BS-10. Finding Sqrt of a number using Binary Search",1031,0,4],
+["rjEJeYCasHs","BS-11. Find the Nth root of an Integer",1244,0,4],
+["qyfekrNni90","BS-12. Koko Eating Bananas",1264,1,4],
+["TXAuxeYBTdg","BS-13. Minimum days to make M bouquets",1561,0,4],
+["UvBKTVaG6U8","BS-14. Find the Smallest Divisor Given a Threshold",960,0,4],
+["MG-Ac4TAvTY","BS-15. Capacity to Ship Packages within D Days",1236,1,4],
+["uZ0N_hZpyps","BS-16. Kth Missing Positive Number",1372,0,4],
+["R_Mfw4ew-Vo","BS-17. Aggressive Cows",1604,0,4],
+["Z0hwjftStI4","BS-18. Allocate Books or Book Allocation",1649,0,4],
+["thUd_WJn6wk","BS 19. Painter's Partition and Split Array - Largest Sum",680,0,4],
+["kMSBvlZ-_HA","BS-20. Minimise Maximum Distance between Gas Stations",3552,0,4],
+["C2rRzz-JDk8","BS-21. Median of Two Sorted Arrays, Brute and Better",959,0,4],
+["F9c7LpRZWVQ","BS-21. Median of Two Sorted Arrays, Binary Search",2100,0,4],
+["D1oDwWCq50g","BS-22. K-th element of two sorted arrays",713,0,4],
+["SCz-1TtYxDI","BS 23. Row with maximum number of 1s",618,0,4],
+["JXU4Akft7yk","BS-24. Search in a 2D Matrix - I",942,1,4],
+["9ZbB397jU4k","BS-25. Search in a 2D Matrix - II",929,0,4],
+["nGGp5XBzC4g","BS-26. Find Peak Element-II",1202,0,4],
+["Q9wXgdxJq48","BS-27. Median in a Row Wise Sorted Matrix",1393,0,4],
+["_ANrF3FJm7I","L1. Introduction to Trees",590,1,6],
+["ctCpP0RFDFc","L2. Binary Tree Representation in C++",283,1,6],
+["hyLyW7rP24I","L3. Binary Tree Representation in Java",252,0,-1],
+["jmy0LaGET1I","L4. Binary Tree Traversals in Binary Tree",599,1,6],
+["RlUu72JrOCQ","L5. Preorder Traversal of Binary Tree",449,1,6],
+["Z_NEgBgbRVI","L6. Inorder Traversal of Binary Tree",427,1,6],
+["COQOU6klsBg","L7. Postorder Traversal of Binary Tree",331,1,6],
+["EoAsWbO7sqg","L8. Level Order Traversal of Binary Tree",537,1,6],
+["Bfqd8BsPVuw","L9. Iterative Preorder Traversal in Binary Tree",410,0,6],
+["lxTGsVXjwvM","L10. iterative Inorder Traversal in Binary Tree",674,0,6],
+["2YBhNLodD8Q","L11. Iterative Postorder Traversal using 2 Stack",249,0,6],
+["NzIGLLwZBS8","L12. Iterative Postorder Traversal using 1 Stack",753,0,6],
+["ySp2epYvgTE","L13. Preorder Inorder Postorder Traversals in One Traversal",657,0,6],
+["eD3tmO66aBA","L14. Maximum Depth in Binary Tree",485,1,6],
+["Yt50Jfbd8Po","L15. Check for Balanced Binary Tree",750,1,6],
+["Rezetez59Nk","L16. Diameter of Binary Tree",827,1,6],
+["WszrfSwMz58","L17. Maximum Path Sum in Binary Tree",1070,1,6],
+["BhuvF_-PWS0","L18. Check if Two Trees Are Identical",258,1,6],
+["3OXWEdlIGl4","L19. Zig-Zag or Spiral Traversal in Binary Tree",501,1,6],
+["0ca1nvR0be4","L20. Boundary Traversal in Binary Tree",587,0,6],
+["q_a6lpbKJdw","L21. Vertical Order Traversal of Binary Tree",1133,0,6],
+["Et9OCDNvJ78","L22. Top View of Binary Tree",630,0,6],
+["0FtVY6I4pB8","L23. Bottom View of Binary Tree",793,0,6],
+["KV4mRzTjlAk","L24. Right/Left View of Binary Tree",808,1,6],
+["nKggNAiEpBE","L25. Check for Symmetrical Binary Trees",560,1,6],
+["fmflMqVOC7k","L26. Print Root to Node Path in Binary Tree",660,0,6],
+["_-QHfMDde90","L27. Lowest Common Ancestor in Binary Tree",849,1,6],
+["ZbybYvcVLks","L28. Maximum Width of Binary Tree",1361,0,6],
+["fnmisPM6cVo","L29. Children Sum Property in Binary Tree",973,0,6],
+["i9ORlEy6EsI","L30. Print all the Nodes at a distance of K in Binary Tree",1062,0,6],
+["2r5wLmQfD6g","L31. Minimum time taken to BURN the Binary Tree from a Node",1104,0,6],
+["u-yWemKGWO0","L32. Count total Nodes in a COMPLETE Binary Tree",973,0,6],
+["9GMECGQgWrQ","L33. Requirements needed to construct a Unique Binary Tree",521,0,6],
+["aZNaLrVebKQ","L34. Construct a Binary Tree from Preorder and Inorder Traversal",1132,0,6],
+["LgLRTaEMRVc","L35. Construct the Binary Tree from Postorder and Inorder Traversal",1186,0,6],
+["-YbXySKJsX8","L36. Serialize and De-serialize Binary Tree",1038,0,6],
+["80Zug6D1_r4","L37. Morris Traversal",1430,0,6],
+["sWf7k1x9XR4","L38. Flatten a Binary Tree to Linked List",1311,0,6],
+["p7-9UvDQZ3w","L39. Introduction to Binary Search Tree",534,1,6],
+["KcNt6v_56cc","L40. Search in a Binary Search Tree",393,1,6],
+["KSsk8AhdOZA","L41. Ceil in a Binary Search Tree",336,0,6],
+["xm_W1ub-K-w","L42. Floor in a Binary Search Tree",300,0,6],
+["FiFiNvM29ps","L43. Insert a given Node in Binary Search Tree",498,1,6],
+["kouxiP_H5WE","L44. Delete a Node in Binary Search Tree",948,0,6],
+["9TJYWh0adfk","L45. K-th Smallest/Largest Element in BST",507,1,6],
+["f-sj7I5oXEI","L46. Check if a tree is a BST or BT",579,1,6],
+["cX_kPV_foZc","L47. LCA in Binary Search Tree",486,1,6],
+["UmJT3j26t1I","L48. Construct a BST from a preorder traversal",992,0,6],
+["SXKAD2svfmI","L49. Inorder Successor/Predecessor in BST",647,0,6],
+["D2jMcmxU4bs","L50. Binary Search Tree Iterator",840,0,6],
+["ssL3sHwPeb4","L51. Two Sum In BST",906,0,6],
+["ZWGW7FminDM","L52. Recover BST",956,0,6],
+["X0oXMdtUDwo","L53. Largest BST in Binary Tree",1047,0,6],
+["M3_pLsDdeuU","G-1. Introduction to Graph",823,1,8],
+["3oI-34aPMWM","G-2. Graph Representation in C++",964,1,8],
+["OsNklbh9gYI","G-3. Graph Representation in Java",793,0,-1],
+["lea-Wl_uWXY","G-4. What are Connected Components ?",427,1,8],
+["-tgVpUgsQ5k","G-5. Breadth-First Search (BFS)",1179,1,8],
+["Qzf1a--rhp8","G-6. Depth-First Search (DFS)",1216,1,8],
+["ACzkVtewUYA","G-7. Number of Provinces",929,1,8],
+["muncqlKJrH0","G-8. Number of Islands",1504,1,8],
+["C-2_uSRli8o","G-9. Flood Fill Algorithm",1234,1,8],
+["yf3oUhkvqA0","G-10. Rotten Oranges",1350,1,8],
+["BPlrALf1LDU","G-11. Detect a Cycle in an Undirected Graph using BFS",1219,0,8],
+["zQ3zgFypzX4","G-12. Detect a Cycle in an Undirected Graph using DFS",1150,1,8],
+["edXdVwkYHF8","G-13. Distance of nearest cell having 1",1221,0,8],
+["BtdgAys4yMk","G-14. Surrounded Regions",1397,0,8],
+["rxKcepXQgU4","G-15. Number of Enclaves",934,0,8],
+["7zmgQSJghpo","G-16. Number of Distinct Islands",1082,0,8],
+["-vu34sct1g8","G-17. Bipartite Graph",1109,1,8],
+["KG5YFfR0j8A","G-18. Bipartite Graph",894,0,8],
+["9twcmtQj4DU","G-19. Detect cycle in a directed graph using DFS",1042,1,8],
+["uRbJ1OF9aYM","G-20. Find Eventual Safe States - DFS",1423,0,8],
+["5lZ0iJMrUMk","G-21. Topological Sort Algorithm",810,1,8],
+["73sneFXuTEg","G-22. Kahn's Algorithm",830,1,8],
+["iTBaI90lpDQ","G-23. Detect a Cycle in Directed Graph",377,0,8],
+["WAOfKpxYHR8","G-24. Course Schedule I and II",692,1,8],
+["2gtg3VsDGyc","G-25. Find Eventual Safe States - BFS - Topological Sort",1017,0,10],
+["U3N_je7tWAs","G-26. Alien Dictionary - Topological Sort",1254,0,10],
+["ZUFQfFaU-8U","G-27. Shortest Path in Directed Acyclic Graph - Topological Sort",1596,0,10],
+["C4gxoTaI71U","G-28. Shortest Path in Undirected Graph with Unit Weights",992,0,10],
+["tRPda0rcf8E","G-29. Word Ladder - I",1687,0,10],
+["DREutrv2XD0","G-30. Word Ladder - 2",1542,0,10],
+["AD4SFl7tu7I","G-31. Word Ladder - 2",1420,0,10],
+["V6H1qAeB-l4","G-32. Dijkstra's Algorithm - Using Priority Queue",1362,1,10],
+["PATgNiuTP20","G-33. Dijkstra's Algorithm - Using Set - Part 2",749,0,10],
+["3dINsjyfooY","G-34. Dijkstra's Algorithm, Part 3: Why a Priority Queue",870,0,10],
+["rp1SMw7HSO8","G-35. Print Shortest Path - Dijkstra's Algorithm",1160,0,10],
+["U5Mw4eyUmw4","G-36. Shortest Distance in a Binary Maze",1422,0,10],
+["0ytpZyiZFhA","G-37. Path With Minimum Effort",1470,0,10],
+["9XybHVqTHcQ","G-38. Cheapest Flights Within K Stops",1436,0,10],
+["_BvEJ3VIDWw","G-39. Minimum Multiplications to Reach End",1171,0,10],
+["_-0mx0SmYxA","G-40. Number of Ways to Arrive at Destination",1446,0,10],
+["0vVofAhAYjc","G-41. Bellman Ford Algorithm",1663,0,10],
+["YbY8cVwWAvw","G-42. Floyd Warshall Algorithm",1813,0,10],
+["PwMVNSJ5SLI","G-43. Find the City With the Smallest Number of Neighbours at a Threshold Distance",776,0,10],
+["ZSPjZuZWCME","G-44. Minimum Spanning Tree - Theory",479,0,10],
+["mJcZjjKzeqk","G-45. Prim's Algorithm - Minimum Spanning Tree",1150,0,10],
+["aBxjDBC4M1U","G-46. Disjoint Set",2535,0,10],
+["DMnDM_sxVig","G-47. Kruskal's Algorithm - Minimum Spanning Tree",791,0,10],
+["ZGr5nX-Gi6Y","G-48. Number of Provinces - Disjoint Set",483,0,10],
+["FYrl7iz9_ZU","G-49. Number of Operations to Make Network Connected - DSU",888,0,10],
+["FMwpt_aQOGw","G-50. Accounts Merge - DSU",1321,0,10],
+["Rn6B-Q4SNyA","G-51. Number of Islands - II - Online Queries - DSU",1532,0,10],
+["lgiz0Oup6gM","G-52. Making a Large Island - DSU",1576,0,10],
+["OwMNX8SPavM","G-53. Most Stones Removed with Same Row or Column - DSU",1431,0,10],
+["R6uoSjZ2imo","G-54. Strongly Connected Components - Kosaraju's Algorithm",1364,0,10],
+["qrAub5z8FeA","G-55. Bridges in Graph - Using Tarjan's Algorithm of time in and low time",1405,0,10],
+["j1QDfU21iZk","G-56. Articulation Point in Graph",1320,0,10],
+["tyB0ztf0DNY","DP 1. Introduction to Dynamic Programming",2031,1,9],
+["mLfjzJsN8us","DP 2. Climbing Stairs",797,1,9],
+["EgG3jsGoPvQ","DP 3. Frog Jump",2330,1,9],
+["Kmh3rhyEtB8","DP 4. Frog Jump with K Distance",1055,0,9],
+["GrMBfJNk_NY","DP 5. House Robber (Maximum Sum of Non-Adjacent Elements)",1943,1,9],
+["3WaxQMELSkw","DP 6. House Robber 2",590,1,9],
+["AE39gJYuRog","DP 7. Ninja's Training",3138,0,9],
+["sdE0A2Oxofw","DP 8. Grid Unique Paths",2909,1,9],
+["TmhpgXScLyY","DP 9. Unique Paths 2",779,1,9],
+["_rgTlyky1uQ","DP 10. Minimum Path Sum in Grid",1427,1,9],
+["SrP-PiLSYC0","DP 11. Triangle",2079,0,9],
+["N_aJ5qQbYA0","DP 12. Minimum/Maximum Falling Path Sum",2558,0,9],
+["QGfn7JeXK54","DP 13. Cherry Pickup II",2603,0,9],
+["fWX9xDmIzRI","DP 14. Subset Sum Equals to Target",2329,1,9],
+["7win3dcgo3k","DP 15. Partition Equal Subset Sum",583,1,9],
+["GS_OqZb2CWc","DP 16. Partition A Set Into Two Subsets With Minimum Absolute Sum Difference",1790,0,9],
+["ZHyb-A2Mte4","DP 17. Counts Subsets with Sum K",2217,0,9],
+["zoilQD1kYSg","DP 18. Count Partitions With Given Difference",1080,0,9],
+["GqOmJHQZivw","DP 19. 0/1 Knapsack",2479,1,9],
+["myPeWb3Y68A","DP 20. Minimum Coins",2055,1,9],
+["b3GD8263-PQ","DP 21. Target Sum",544,0,9],
+["HgyouUi11zk","DP 22. Coin Change 2",1337,0,9],
+["OgvOZ6OrJoY","DP 23. Unbounded Knapsack",1374,0,9],
+["mO8XpGoJwuo","DP 24. Rod Cutting Problem",1374,0,9],
+["NPZn9jBrX8U","DP 25. Longest Common Subsequence",2829,1,9],
+["-zI4mrF2Pb4","DP 26. Print Longest Common Subsequence",1015,0,9],
+["_wP9mWNPL5w","DP 27. Longest Common Substring",841,0,9],
+["6i_T5kkfv4A","DP 28. Longest Palindromic Subsequence",578,1,9],
+["xPBLEj41rFU","DP 29. Minimum Insertions to Make String Palindrome",720,0,9],
+["yMnH0jrir0Q","DP 30. Minimum Insertions/Deletions to Convert String A to String B",450,0,9],
+["xElxAuBcvsU","DP 31. Shortest Common Supersequence",1604,0,9],
+["nVG7eTiD2bY","DP 32. Distinct Subsequences",2415,0,9],
+["fJaKO8FbDdo","DP 33. Edit Distance",2259,1,9],
+["ZmlQ3vgAOMo","DP 34. Wildcard Matching",2632,0,9],
+["nGJmxkUJQGs","DP 36. Buy and Sell Stock - II",2134,0,9],
+["-uQGzhYj8BQ","DP 37. Buy and Sell Stocks III",1910,0,9],
+["IV1dHbk5CDc","DP 38. Buy and Stock Sell IV",744,0,9],
+["IGIe46xw3YY","DP 39. Buy and Sell Stocks With Cooldown",921,0,9],
+["k4eK-vEmnKg","DP 40. Buy and Sell Stocks With Transaction Fee",440,0,9],
+["ekcwMsSIzVc","DP 41. Longest Increasing Subsequence",1475,1,9],
+["IFfYfonAFGc","DP 42. Printing Longest Increasing Subsequence",1557,0,9],
+["on2hvxBXJH4","DP 43. Longest Increasing Subsequence, Binary Search",987,1,9],
+["gDuZwBW9VvM","DP 44. Largest Divisible Subset",879,0,9],
+["YY8iBaYcc4g","DP 45. Longest String Chain",1017,0,9],
+["y4vN0WNdrlg","DP 46. Longest Bitonic Subsequence",832,0,9],
+["cKVl1TFdNXg","DP 47. Number of Longest Increasing Subsequences",1246,0,9],
+["vRVfmbCFW7Y","DP 48. Matrix Chain Multiplication",3221,0,9],
+["pDCXsbAw5Cg","DP 49. Matrix Chain Multiplication, Tabulation",548,0,9],
+["xwomavsC86c","DP 50. Minimum Cost to Cut the Stick",1802,0,9],
+["Yz4LlDSlkns","DP 51. Burst Balloons",2040,0,9],
+["MM7fXopgyjw","DP 52. Evaluate Boolean Expression to True",2095,0,9],
+["_H8V5hJUGd0","DP 53. Palindrome Partitioning - II",1397,0,9],
+["PhWWJmaKfMc","DP 54. Partition Array for Maximum Sum",1299,0,9],
+["tOylVCugy9k","DP 55. Maximum Rectangle Area with all 1's",664,0,9],
+["auS1fynpnjo","DP 56. Count Square Submatrices with All Ones",959,0,9],
+["Nq7ok-OyEpg","L1. Introduction to LinkedList",2717,1,5],
+["VaECK03Dz-g","L2. Deletion and Insertion in LL",3390,1,5],
+["0eKMU10uEDI","L3. Introduction to Doubly LinkedList",3847,0,5],
+["u3WUW2qe6ww","L4. Reverse a DLL",1110,0,5],
+["XmRrGzR6udg","L5. Add 2 numbers in LinkedList",888,1,5],
+["qf6qp7GzD5Q","L6. Odd Even Linked List",1445,0,5],
+["gRII7LhdJWc","L7. Sort a LinkedList of 0's, 1's and 2's",1403,0,5],
+["3kMKYQ2wNIU","L8. Remove Nth Node from the end of the LinkedList",983,1,5],
+["D2vI2DNJGd8","L9. Reverse a LinkedList",1962,1,5],
+["lRY_G-u_8jk","L10. Check if a LinkedList is Palindrome or Not",1202,1,5],
+["aXQWhbvT3w0","L11. Add 1 to a number represented by LinkedList",1528,0,5],
+["0DYoPz2Tpt4","L12. Find the intersection point of Y LinkedList",1925,1,5],
+["7LjQ57RqgEc","L13. Find the middle element of the LinkedList",877,1,5],
+["wiOo4DC5GGA","L14. Detect a loop or cycle in LinkedList",1226,1,5],
+["I4g1qbkTPus","L15. Find the length of the Loop in LinkedList",841,0,5],
+["ePpV-_pfOeI","L16. Delete the middle node of the LinkedList",996,0,5],
+["2Kd0KKmmHFc","L17. Find the starting point of the Loop/Cycle in LinkedList",1362,1,5],
+["Mh0NH_SD92k","L18. Delete all occurrences of a Key in DLL",673,0,5],
+["YitR4dQsddE","L19. Find all Pairs with given Sum in DLL",854,0,5],
+["YJKVTnOJXSY","L20. Remove duplicates from sorted DLL",773,0,5],
+["lIar1skcQYI","L21. Reverse Nodes in K Group Size of LinkedList",1471,0,5],
+["uT7YI7XbTY8","L22. Rotate a LinkedList",730,0,5],
+["jXu-H7XuClE","L23. Merge two sorted Linked Lists",1135,1,5],
+["ykelywHJWLg","L24. Flattening a LinkedList",1978,0,5],
+["1zktEppsdig","L25. Merge K Sorted Lists",1802,0,5],
+["8ocB7a_c-Cc","L26. Sort a Linked List",1331,0,5],
+["q570bKdrnlw","L27. Clone a LinkedList with Next and Random Pointers",1980,0,5],
+["mG3KLugbOdc","L28. Design a Browser History",878,0,5],
+["Ae_Ag_saG9s","L2. Print all Divisors of a Number",550,0,11],
+["MJcckSfoYdI","L3. Check if a Number is Prime or not",430,0,11],
+["LT7XhVdeRyg","L4. Print all prime factors of a Number",1133,0,11],
+["hFWckDXE-K8","L5. Power Exponentiation",759,0,11],
+["g5Fuxn_AvSk","L6. Sieve of Eratosthenes",1107,0,11],
+["os82DjD2-MA","L7. Count Prime in a range L-R",999,0,11],
+["glKWkmKFlMw","L8. Smallest Prime Factor (SPF)",1017,0,11],
+["9kdHxplyl5I","L1. Introduction to Sliding Window and 2 Pointers",2215,1,2],
+["pBWCOCS636U","L2. Maximum Points You Can Obtain from Cards",673,1,2],
+["-zSxTJkcdAo","L3. Longest Substring Without Repeating Characters",1389,1,2],
+["3E4JBHSLpYk","L4. Max Consecutive Ones III",1798,1,2],
+["e3bs0uA1NhQ","L5. Fruit Into Baskets",1802,0,2],
+["teM9ZsVRQyc","L6. Longest Substring With At Most K Distinct Characters",1292,1,2],
+["xtqN4qlgr8s","L7. Number of Substrings Containing All Three Characters",1180,0,2],
+["_eNhaDCr6P0","L8. Longest Repeating Character Replacement",1521,1,2],
+["XnMdNUkX6VM","L9. Binary Subarrays With Sum",1227,0,2],
+["j_QOv9OT9Og","L10. Count number of Nice subarrays",294,0,2],
+["7wYGbV_LsX4","L11. Subarray with k different integers",1249,0,2],
+["WJaij9ffOIY","L12. Minimum Window Substring",1626,0,2],
+["DIX2p7vb9co","L1. Assign Cookies",651,1,7],
+["3-QbX1iDbXs","L3. Shortest Job First (or SJF) CPU Scheduling",440,0,7],
+["n_tmibEhO6Q","L2. Lemonade Change",540,1,7],
+["tZAa_jJ3SwQ","L4. Jump Game - I",653,1,7],
+["7SBVnw7GSTk","L5. Jump Game - II",1005,1,7],
+["QbwltemZbRg","L6. Job Sequencing Problem",967,0,7],
+["mKfhTotEguk","L7. N Meeting in One Room",792,1,7],
+["HDHQ8lAWakY","L8. Non Overlapping Intervals",526,1,7],
+["xxRE-46OCC8","L9. Insert Intervals",796,1,7],
+["AsGzwR_FWok","L10. Minimum number of platforms required in a railway station",1090,0,7],
+["cHT6sG_hUZI","L11. Valid Parenthesis String",1569,0,7],
+["1ibsQrnuEEg","L13. Fractional Knapsack Algorithm",1121,0,7],
+["IIqVFvKE6RY","L12. Candy",1810,0,7],
+["tqQ5fTamIN4","L1. Introduction to Stack and Queue",3906,1,3],
+["xwjS0iZhw4I","L2. Check for Balanced Parentheses",748,1,3],
+["4pIc9UBHJtk","L3. Prefix, Infix, and Postfix Conversion",3047,0,3],
+["NdDIaH91P0g","L4. Implement Min Stack",1255,1,3],
+["e7XQLtOQM3I","L5. Next Greater Element",1105,1,3],
+["7PrncD7v9YQ","L6. Next Greater Element - II",941,0,3],
+["zMdbdGJNlh4","L7. Previous Smaller Element",491,0,3],
+["1_5VuquLbXg","L8. Trapping Rainwater",1738,1,3],
+["v0e8p9JCgRc","L9. Sum of Subarray Minimum",1415,0,3],
+["gIrMptNPf5M","L10. Sum of subarray ranges",634,0,3],
+["_eYGqw_VDR4","L11. Asteroid Collisions",1049,0,3],
+["Bzat9vgD0fs","L12. Largest Rectangle in Histogram",1902,0,3],
+["ttVu6G7Ayik","L13. Maximal Rectangle",732,0,3],
+["jmbuRzYPGrg","L14. Remove K Digits",929,0,3],
+["eay-zoSRkVc","L15. Stock Span Problem",1161,0,3],
+["NwBvene4Imo","L16. Sliding Window Maximum",1198,0,3],
+["cEadsbTeze4","L17. The Celebrity Problem",977,0,3],
+["z9bJUPxzFOw","L18. Implement LRU Cache",1496,1,3],
+["mzqHlAW7jeE","Implement LFU cache in C++/Java",1064,0,3]];
+const EXTRA={'d1225':[1,4,7],'d1226':[5,8,9],'d1227':[10,11,12,13],'d1228':[14,15,16],'d1229':[17,18],'d1230':[19,20,21],'d1231':[22,23,24,25,26,27],'d0101':[28,29,30,31,32,33],'d0102':[34,35,36,37],'d0103':[38,39,40,41],'d0104':[42,43,44],'d0105':[272,273,274,275],'d0106':[276,277,278,279],'d0107':[280,281,282,283],'d0108':[297,298,299],'d0109':[300,301,302,303,304,305],'d0110':[306,307,308,309,310,311,312],'d0111':[313,314,315,45],'d0112':[46,47,48,49,50],'d0113':[51,52,53,54,55],'d0114':[56,57,58,59],'d0115':[60,61,62,63],'d0116':[64,65,66,67,68,69],'d0117':[70,71,72,237],'d0118':[238,239],'d0119':[240,241,242,243,244],'d0120':[245,246,247],'d0121':[248,249,250,251,252],'d0122':[253,254,255,256,257,258],'d0123':[259,260,261,262,263],'d0124':[264,73,74,76,77,78,79,80,81,82,83,84,85,86,87],'d0125':[88,89,90,91,92,93,94,95],'d0126':[96,97,98,99,100,101],'d0127':[102,103,104,105,106,107],'d0128':[108,109,110,111,112,113,114,115],'d0129':[116,117,118,119,120,121,122,123],'d0130':[124,125,284,286,285,287,288,289,290,291],'d0131':[292,293,294,296,295,126,127],'d0201':[129,130,131,132,133],'d0202':[134,135,136,137,138],'d0203':[139,140,141,142,143],'d0204':[144,145,146,147,148,149],'d0205':[182,183,184,185],'d0206':[186,187,188,189],'d0207':[190,191,192,193],'d0208':[194,195,196],'d0209':[197,198,199,200],'d0210':[201,202,203],'d0211':[204,205,206,207],'d0212':[208,209,210,211,212],'d0213':[213,214,215,216],'d0214':[217,218,219,220,221,222,223],'d0215':[224,225,226,227],'d0216':[228,229,230],'d0217':[231,232,233],'d0218':[234,235,236,150,151],'d0219':[152,153,154,155],'d0220':[156,157,158,159,160,161],'d0221':[162,163,164,165],'d0222':[166,167,168,169,170],'d0223':[171,172,173,174],'d0224':[175,176,177,178],'d0225':[179,180,181,265],'d0226':[266,267,268,269,270,271]};
+const SKIP=[2, 3, 6, 75, 128];
+const SV={"Two Sum":21,"3Sum":36,"Best Time to Buy and Sell Stock":25,"Longest Substring Without Repeating Characters":274,"Valid Parentheses":298,"Min Stack":300,"Longest Repeating Character Replacement":279,"Binary Search":45,"Search a 2D Matrix":69,"Koko Eating Bananas":56,"Find Minimum in Rotated Sorted Array":50,"Search in Rotated Sorted Array":48,"Reverse Linked List":245,"Merge Two Sorted Lists":259,"Linked List Cycle":250,"Remove Nth Node From End of List":244,"Maximum Depth of Binary Tree":86,"Diameter of Binary Tree":88,"Same Tree":90,"Lowest Common Ancestor of a Binary Search Tree":119,"Binary Tree Level Order Traversal":80,"Validate Binary Search Tree":118,"Kth Smallest Element in a BST":117,"Binary Tree Maximum Path Sum":89,"Number of Islands":133,"Rotting Oranges":135,"Course Schedule":149,"Climbing Stairs":183,"House Robber":186,"House Robber II":187,"Coin Change":201,"Longest Increasing Subsequence":221,"Unique Paths":189,"Longest Common Subsequence":206,"Maximum Subarray":24,"Jump Game":287,"Merge Intervals":39,"Non-overlapping Intervals":291};
+const PL='PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz',vu=n=>'https://www.youtube.com/watch?v='+VID[n-1][0]+'&list='+PL;
 /* ---------- item makers: k = w(atch) b(uild) p(ractise), m = minutes ---------- */
 const W=(m,t,...l)=>({k:'w',m,t,l}),D=(m,t,...l)=>({k:'b',m,t,l}),P=(m,t,...l)=>({k:'p',m,t,l});
 const V=(m,t,q)=>W(m,t,['Find the video',yt(q)]);
@@ -169,7 +511,7 @@ const co=(m,...n)=>W(m,'Corey Schafer, pandas series',...n.map(i=>['Part '+i+': 
 const SPK='https://www.youtube.com/watch?v=_C8kWso4ne4',RAG='https://www.youtube.com/watch?v=sVcwVQRHIc8',KAR='https://www.youtube.com/watch?v=7xTGNNLPyMI';
 const AG='https://www.deeplearning.ai/short-courses/agentic-ai/',EV='https://www.deeplearning.ai/short-courses/evaluating-and-improving-agentic-applications/',MCP='https://learn.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic';
 const KG='https://www.kaggle.com/c/GiveMeSomeCredit',L50='https://leetcode.com/studyplan/top-sql-50/',DL='https://datalemur.com/questions';
-const ds=(m,...n)=>({k:'p',m,t:'Coding: '+n.join(' and '),dsa:n.length,l:n.flatMap(x=>[[x+' on LeetCode','https://leetcode.com/problems/'+slug(x)+'/'],['Solution video, after 20 minutes of trying',yt('NeetCode '+x)]])});
+const ds=(m,...n)=>({k:'p',m,t:'Coding: '+n.join(' and '),dsa:n.length,l:n.flatMap(x=>[[x+' on LeetCode','https://leetcode.com/problems/'+slug(x)+'/'],...(SV[x]?[["Striver's video, after 20 minutes of trying",vu(SV[x])]]:[]),[(SV[x]?'NeetCode, in Python':'Solution video, after 20 minutes of trying'),yt('NeetCode '+x)]])});
 const s5=(m,n,sec)=>({k:'p',m,t:'SQL: next '+n+' from the "'+sec+'" section',sql:n,l:[['LeetCode SQL 50',L50]]});
 const dl=(m,...n)=>({k:'p',m,t:'SQL: '+n.join(', '),sql:n.length,l:[['DataLemur question list',DL]]});
 const pz=(m,n,t)=>({k:'p',m,t:n+(n>1?' probability puzzles':' probability puzzle')+(t?': '+t:''),puz:n,l:[['Brainstellar',"https://brainstellar.com/"]]});
@@ -211,7 +553,7 @@ const DAYS=[
  s5(50,3,'Basic Joins')],'You can filter rows by two conditions and select three columns in one line.'],
 ['2026-12-29','pandas: change, sort, group',[
  co(115,5,6,7,8),sq(40,'Population Parameters','The standard error','Confidence Intervals'),
- V(20,'Big-O notation for coding interviews, NeetCode. All of it.','NeetCode Big-O Notation for coding interviews'),
+ V(20,'Big-O notation for coding interviews, NeetCode. Skip it if you have watched Striver on time and space complexity.','NeetCode Big-O Notation for coding interviews'),
  D(70,'Loan data: default rate by age band, by number of dependants, and by income quartile. Write one sentence under each table.'),
  s5(45,4,'Basic Aggregate Functions'),ds(55,'Contains Duplicate','Two Sum')],'You can write a groupby with two aggregations from memory.'],
 ['2026-12-30','Clean data, and subqueries with CTEs',[
@@ -331,7 +673,7 @@ const DAYS=[
  dl(25,'Duplicate Job Listings'),ds(45,'Reorder List')],'Three tables exist, and a bad row stops the run.'],
 ['2027-01-21','Governance you can show',[
  V(35,'Data governance, metadata and lineage explained. Then the Unity Catalog introduction from Databricks.','data governance metadata lineage explained Unity Catalog introduction'),
- V(30,'Binary tree algorithms for interviews, freeCodeCamp. Watch depth-first and breadth-first values. The code is JavaScript; follow the drawings.','freeCodeCamp Binary Tree Algorithms for Technical Interviews'),
+ V(30,'Binary tree algorithms for interviews, freeCodeCamp. Watch depth-first and breadth-first values. The code is JavaScript; follow the drawings. Skip it if you are keeping up with Striver.','freeCodeCamp Binary Tree Algorithms for Technical Interviews'),
  D(105,'Add table and column comments, tag personal data, look at the lineage view, and schedule the pipeline as a job.'),
  dl(25,'Cities With Completed Trades'),ds(40,'Invert Binary Tree','Maximum Depth of Binary Tree')],'You can show where a feature came from, back to the raw file.'],
 ['2027-01-22','Snowflake and AWS basics',[
@@ -387,7 +729,7 @@ const DAYS=[
 
 ['2027-02-01','Transformers and attention',[
  W(55,'3Blue1Brown, Chapters 5 and 6: transformers, then attention step by step. Pause and redraw the attention grid.',['Open the series','https://www.3blue1brown.com/topics/neural-networks']),
- V(40,'Graph algorithms for interviews, freeCodeCamp. Watch depth-first, breadth-first and connected components. JavaScript again; follow the idea.','freeCodeCamp Graph Algorithms for Technical Interviews'),
+ V(40,'Graph algorithms for interviews, freeCodeCamp. Watch depth-first, breadth-first and connected components. JavaScript again; follow the idea. Skip it if you are keeping up with Striver.','freeCodeCamp Graph Algorithms for Technical Interviews'),
  D(55,'Write one page: how a sentence becomes a prediction, using token, embedding, attention and softmax. No copying.'),
  dl(25,'Compressed Mean'),ds(45,'Number of Islands'),pz(15,1)],'You can explain attention with the sentence "the bank raised its rates".'],
 ['2027-02-02','How ChatGPT-style models are made, 1',[
@@ -410,7 +752,7 @@ const DAYS=[
 ['2027-02-06','Evals: measure, don\'t guess',[
  W(45,'Agentic AI, Andrew Ng. Module 1, all eight videos.',['Open the course',AG]),
  W(45,'Agentic AI, Module 4: Evaluations, Error analysis, More error analysis examples, Component-level evaluations, How to address problems.',['Open the course',AG]),
- V(30,'Dynamic programming, freeCodeCamp. Watch only fib and gridTraveler with memoization.','freeCodeCamp Dynamic Programming Learn to Solve Algorithmic Problems memoization'),
+ V(30,'Dynamic programming, freeCodeCamp. Watch only fib and gridTraveler with memoization. Skip it if you have seen Striver\'s DP 1 and 2.','freeCodeCamp Dynamic Programming Learn to Solve Algorithmic Problems memoization'),
  D(190,'Project 3: write 40 questions with known answers and pages. Measure how often the right page is in the top five, and how often the answer is supported by it.'),
  dl(35,'Active User Retention'),ds(45,'Climbing Stairs','Min Cost Climbing Stairs'),pz(20,2)],'You have two numbers for your RAG system and you trust them.'],
 ['2027-02-07','Fix the biggest failure',[
@@ -530,6 +872,7 @@ const GUIDE=[
 ['StatQuest, Josh Starmer','https://statquest.org/video-index/','The titles listed on each day, about 50 short videos','Anything in R, SVMs, t-SNE, LDA, AdaBoost','Dec 25 to Feb 4'],
 ['Stat 110, Harvard (34 lectures)',S1,'Lectures 1, 4, 6, 9, first half of 11, and 29. Add 5 if Bayes is shaky','The rest. Lectures 2, 7 and 13 are useful extras if you have time','Jan 4 to 16'],
 ['NeetCode',yt('NeetCode'),'The solution video for each problem, only after 20 minutes of trying','Hard problems, except the tree path sum','Dec 29 to Feb 17'],
+['Striver A2Z playlist (315 videos, 114 h 32 min)','https://www.youtube.com/playlist?list='+PL,'The videos listed under Extra each day, at 1.5x. If short of time, only the ones marked Core','The five videos on C++ and Java setup, unless you want to code in those languages','Dec 25 to Feb 26'],
 ['PySpark Tutorial, freeCodeCamp (1 h 49)',SPK,'0:15 to 1:02:58','From 1:02:58: MLlib and an older Databricks','Jan 18 to 19'],
 ['A/B testing crash course, freeCodeCamp',yt('freeCodeCamp Data Science Essentials Crash Course in A/B Testing with Case Study'),'Basics, Key Parameters, Hypotheses and Metrics, Designing, Analyzing in Python','Career and portfolio chapters at the end','Jan 23 to 24'],
 ['Causal inference, Brady Neal','https://bradyneal.github.io/causal-inference-course','Week 2 (potential outcomes), first half of the diff-in-diff week','Proofs, causal discovery, deep IV','Jan 26 to 27'],
@@ -661,18 +1004,21 @@ const mins=d=>d.items.reduce((a,x)=>a+x.m,0),hm=m=>m<60?m+' min':Math.floor(m/60
 const cal=()=>{let h='';for(let p=1;p<=5;p++){const g=days.map((d,i)=>[d,i]).filter(x=>x[0].phase===p);
  h+=`<div class="ph"><b>${PH[p-1][0]}</b><span>${PH[p-1][1]}</span></div><div class="wk">`;
  if(p===1)h+=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="dow">${x}</span>`).join('')+'<span></span><span></span>';
- h+=g.map(([d,i])=>{const c=cnt(d),n=d.items.length;return`<button type="button" data-i="${i}" class="c${p}${c===n?' full':''}${i===tix?' now':''}" aria-pressed="${i===sel}" aria-label="${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}: ${d.title}. ${c} of ${n} done">${d.date.getDate()}${c?`<i style="width:${c/n*100}%"></i>`:''}</button>`}).join('')+'</div>'}
+ h+=g.map(([d,i])=>{const c=cnt(d),n=d.items.length;return`<button type="button" data-i="${i}" class="c${p}${c===n?' full':''}${i===tix?' now':''}" aria-pressed="${i===sel}" aria-label="${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}: ${d.title}. ${c} of ${n} done">${d.date.getDate()}${EXTRA[d.id]&&EXTRA[d.id].every(n=>on('s',n))?'<u></u>':''}${c?`<i style="width:${c/n*100}%"></i>`:''}</button>`}).join('')+'</div>'}
  $('cal').innerHTML=h};
+const vm=l=>l.reduce((a,n)=>a+VID[n-1][2]/90,0),clock=t=>(t>=3600?Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0'):Math.floor(t/60))+':'+String(t%60).padStart(2,'0');
+let uidn=0;const vrow=n=>{const v=VID[n-1],yes=on('s',n),id='v'+n+'-'+(++uidn);return`<li class="${yes?'done':''}"><input type="checkbox" id="${id}" data-v="${n}" ${yes?'checked':''}><div><label for="${id}">${v[1]}</label>${v[3]?'<em class="core">Core</em>':''}<div class="parts"><a href="${vu(n)}" target="_blank" rel="noopener">Watch, ${clock(v[2])}</a></div></div><span>${Math.max(1,Math.round(v[2]/90))} min</span></li>`};
 const NAMES={w:'Watch or read',b:'Build',p:'Practise'};
 const day=()=>{const d=days[sel];let h=`<div class="dh"><b>${fmt(d.date,{weekday:'long',month:'long',day:'numeric'})}</b><div><button class="btn" type="button" id="prev" ${sel?'':'disabled'}>Previous</button>${tix>=0&&sel!==tix?'<button class="btn main" type="button" id="goto">Today</button>':''}<button class="btn" type="button" id="next" ${sel<days.length-1?'':'disabled'}>Next</button></div></div><h2>${d.title}</h2><p class="small">Day ${sel+1} of ${days.length}, about ${hm(mins(d))}</p>`;
  for(const k of 'wbp'){const g=d.items.map((x,i)=>[x,i]).filter(x=>x[0].k===k);if(!g.length)continue;
   h+=`<h3>${NAMES[k]}</h3><ul>`+g.map(([x,i])=>{const yes=on(d.id,i),id=d.id+'-'+i;return`<li class="${yes?'done':''}"><input type="checkbox" id="${id}" data-n="${i}" ${yes?'checked':''}><div><label for="${id}">${x.t}</label>${x.l?.length?`<div class="parts">${x.l.map(a=>`<a href="${a[1]}">${a[0]}</a>`).join('')}</div>`:''}</div><span>${x.m} min</span></li>`}).join('')+'</ul>'}
+ const ex=EXTRA[d.id];if(ex)h+=`<h3>Extra: Striver A2Z</h3><p class="small">${ex.length} ${ex.length===1?'video':'videos'}, about ${hm(Math.round(vm(ex)))} at 1.5x. Short of time? Watch only the ones marked Core.</p><ul>${ex.map(vrow).join('')}</ul>`;
  h+=`<div class="fin"><b>Done when</b>${d.fin}</div>`;$('day').innerHTML=h;
  if(sel)$('prev').onclick=()=>pick(sel-1);if(sel<days.length-1)$('next').onclick=()=>pick(sel+1);if($('goto'))$('goto').onclick=()=>pick(tix)};
 const stats=()=>{let c=0,m=0,t={dsa:0,sql:0,puz:0},a={dsa:0,sql:0,puz:0};days.forEach(d=>d.items.forEach((x,i)=>{const yes=on(d.id,i);if(yes){c++;m+=x.m}for(const k in t)if(x[k]){a[k]+=x[k];if(yes)t[k]+=x[k]}}));
  $('pct').textContent=c?`${c} of ${all.length} items done, ${hm(m)} studied`:`${all.length} items over ${days.length} days, about ${Math.round(all.reduce((s,x)=>s+x.m,0)/60)} hours`;
  $('bar').style.width=c/all.length*100+'%';
- $('nums').innerHTML=`<span><b>${t.dsa}/${a.dsa}</b> coding</span><span><b>${t.sql}/${a.sql}</b> SQL</span><span><b>${t.puz}/${a.puz}</b> puzzles</span>`;
+ $('nums').innerHTML=`<span><b>${t.dsa}/${a.dsa}</b> coding</span><span><b>${t.sql}/${a.sql}</b> SQL</span><span><b>${t.puz}/${a.puz}</b> puzzles</span><span><b>${VID.filter((_,i)=>on('s',i+1)).length}/${VID.length}</b> Striver</span>`;
  const end=tix<0?(today>days.at(-1).date?days.length:0):tix,late=days.map((d,i)=>[d,i]).filter(([d,i])=>i<end&&cnt(d)<d.items.length);
  $('late').innerHTML=late.length?`<b>Still open from earlier days</b><div>${late.slice(0,6).map(([d,i])=>`<button class="btn" type="button" data-i="${i}">${fmt(d.date,{month:'short',day:'numeric'})}: ${d.items.length-cnt(d)} left</button>`).join('')}</div>${late.length>6?`<p class="small">and ${late.length-6} more days</p>`:''}`:''};
 const pick=(i,quiet)=>{sel=i;cal();day();if(!quiet)try{history.replaceState(null,'','#day-'+days[i].id.slice(1))}catch(e){}};
@@ -698,14 +1044,14 @@ pick(fromHash()>=0?fromHash():tix>=0?tix:today>days.at(-1).date?days.length-1:0,
 const say=(t,bad)=>{$('save').textContent=t;$('save').classList.toggle('bad',!!bad);$('turnon').hidden=!!gh};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));return true}catch(e){return false}};
 const keepGh=()=>{try{gh?localStorage.setItem(KEY+'-github',JSON.stringify(gh)):localStorage.removeItem(KEY+'-github')}catch(e){}};
-const clean=o=>{const r={};for(const d in o||{})if(/^d\d{4}$/.test(d))for(const n in o[d])if(/^\d{1,2}$/.test(n)&&Number.isFinite(o[d][n]))(r[d]??={})[n]=o[d][n];return r};
+const clean=o=>{const r={};for(const d in o||{})if(/^d\d{4}$/.test(d))for(const n in o[d])if(/^\d{1,2}$/.test(n)&&Number.isFinite(o[d][n]))(r[d]??={})[n]=o[d][n];for(const n in o?.s||{})if(/^\d{1,3}$/.test(n)&&n>0&&n<=VID.length&&Number.isFinite(o.s[n]))(r.s??={})[n]=o.s[n];return r};
 const newer=(a,b)=>{for(const d in a)for(const n in a[d])if(Math.abs(a[d][n])>Math.abs(b[d]?.[n]||0))return true;return false};
 const merge=o=>{for(const d in o)for(const n in o[d])if(Math.abs(o[d][n])>Math.abs(rec[d]?.[n]||0))(rec[d]??={})[n]=o[d][n]};
-const paint=()=>{cal();stats();progress();document.querySelectorAll('#day input').forEach(b=>{const v=on(days[sel].id,b.dataset.n);b.checked=v;b.closest('li').classList.toggle('done',v)})};
+const paint=()=>{cal();stats();progress();striver();document.querySelectorAll('#day input,#striver input').forEach(b=>{const v=b.dataset.v?on('s',b.dataset.v):on(days[sel].id,b.dataset.n);b.checked=v;b.closest('li').classList.toggle('done',v)})};
 const FILE='roadmap-ticks.json';
 let busy=false,again=false,rev=0,timer=0,fails=0,link='';
 const call=async(path,method,body)=>{const r=await fetch('https://api.github.com'+path,{method:method||'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+gh.token,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status,making:method==='POST'});return r.json()};
-const payload=()=>({[FILE]:{content:JSON.stringify({about:'Study roadmap ticks. Positive number: ticked at that time. Negative: unticked.',updated:new Date().toISOString(),itemsDone:days.reduce((a,d)=>a+cnt(d),0),itemsTotal:all.length,ticks:rec},null,1)}});
+const payload=()=>({[FILE]:{content:JSON.stringify({about:'Study roadmap ticks. Keys d1223 and so on are days; s is the Striver playlist by video number. Positive number: ticked at that time. Negative: unticked.',updated:new Date().toISOString(),itemsDone:days.reduce((a,d)=>a+cnt(d),0),itemsTotal:all.length,striverVideosDone:VID.filter((_,i)=>on('s',i+1)).length,striverVideosTotal:VID.length,ticks:rec},null,1)}});
 const later=ms=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
 const sync=async()=>{clearTimeout(timer);if(!gh)return;if(busy){again=true;return}busy=true;again=false;const mine=gh;say('Saved on this device. Sending to GitHub...');
  try{
@@ -713,7 +1059,7 @@ const sync=async()=>{clearTimeout(timer);if(!gh)return;if(busy){again=true;retur
    if(!gh.id)gh.id=(await call('/gists','POST',{description:'Study roadmap ticks',public:false,files:payload()})).id;keepGh()}
   const g=await call('/gists/'+gh.id),f=g.files[FILE];link=/^https:\/\/gist\.github\.com\//.test(g.html_url)?g.html_url:'';
   let there={};if(f){let j;try{j=JSON.parse(f.content)}catch(e){throw Object.assign(new Error(),{odd:true})}there=clean(j.ticks)}
-  merge(there);keep();paint();const sent=rev;
+  const fresh=newer(there,rec);merge(there);keep();paint();if(fresh)next5();const sent=rev;
   if(!f||newer(rec,there))await call('/gists/'+gh.id,'PATCH',{files:payload()});
   if(rev!==sent)again=true;fails=0;panel();say('Saved to GitHub at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));
  }catch(e){if(mine===gh&&gh){const s=e.status;
@@ -724,27 +1070,38 @@ const sync=async()=>{clearTimeout(timer);if(!gh)return;if(busy){again=true;retur
   else{fails++;say('Could not reach GitHub. Ticks are kept on this device and will be sent when it answers.',true);later(Math.min(20000*fails,300000))}}}
  busy=false;if(again)later(300)};
 const saved=()=>{rev++;const ok=keep();paint();if(!ok)say('This browser is blocking storage, so ticks may be lost. Turn off private browsing.',true);else if(gh){say('Saved on this device. Sending to GitHub...');later(2000)}else say('Saved in this browser only.')};
-$('day').onchange=e=>{const n=e.target.dataset.n;if(n===undefined)return;const d=days[sel].id,t=Math.max(Date.now(),Math.abs(rec[d]?.[n]||0)+1);(rec[d]??={})[n]=e.target.checked?t:-t;saved()};
+$('day').onchange=$('striver').onchange=e=>{const x=e.target.dataset,n=x.v||x.n;if(n===undefined)return;const d=x.v?'s':days[sel].id,t=Math.max(Date.now(),Math.abs(rec[d]?.[n]||0)+1);(rec[d]??={})[n]=e.target.checked?t:-t;saved()};
 const panel=()=>{$('off').hidden=!!gh;$('conn').hidden=!gh;$('gist').hidden=!link;if(link)$('gist').href=link};
 $('off').onsubmit=e=>{e.preventDefault();const t=$('token').value.trim();if(!t)return;$('token').value='';gh={token:t,id:''};fails=0;keepGh();panel();sync()};
 $('stop').onclick=()=>{gh=null;link='';clearTimeout(timer);keepGh();panel();say('Sync is off. Ticks are saved in this browser only.')};
 $('down').onclick=()=>{const a=document.createElement('a'),n=new Date();a.href=URL.createObjectURL(new Blob([payload()[FILE].content],{type:'application/json'}));a.download=`roadmap-ticks-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('up').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=clean(JSON.parse(await f.text()).ticks);if(!Object.keys(o).length)throw 0;merge(o);saved()}catch(x){say('That file is not a roadmap backup. Nothing was changed.',true)}e.target.value=''};
+$('up').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=clean(JSON.parse(await f.text()).ticks);if(!Object.keys(o).length)throw 0;merge(o);saved();next5()}catch(x){say('That file is not a roadmap backup. Nothing was changed.',true)}e.target.value=''};
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{merge(clean(JSON.parse(e.newValue)));paint()}catch(x){}}});
 addEventListener('online',sync);document.addEventListener('visibilitychange',sync);
 navigator.storage?.persist?.().catch(()=>{});
 
+/* ---------- Striver section ---------- */
+const ORDER=Object.values(EXTRA).flat();
+const striver=()=>{const got=ORDER.filter(n=>on('s',n)),left=ORDER.filter(n=>!on('s',n)),core=ORDER.filter(n=>VID[n-1][3]),cl=core.filter(n=>!on('s',n)),end=new Date(2027,1,26),from=Math.max(+today,+new Date(2026,11,25)),n=Math.max(0,Math.round((end-from)/864e5)+1);
+ const due=days.filter(d=>d.date<today).flatMap(d=>EXTRA[d.id]||[]),behind=due.filter(x=>!on('s',x)).length;
+ $('sfig').innerHTML=[[got.length,'of '+ORDER.length+' planned videos watched'],[left.length&&n?Math.round(vm(left)/n)+' min':left.length?'Past':'Done',left.length&&n?'a day at 1.5x to finish them all by Feb 26':left.length?'the Feb 26 finish date':'every planned video'],[cl.length&&n?Math.round(vm(cl)/n)+' min':cl.length?cl.length:'Done',cl.length&&n?'a day for the '+cl.length+' Core videos left':cl.length?'Core videos left':'every Core video'],[behind,behind===1?'video behind schedule':'videos behind schedule']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('sbar').innerHTML=TOP.map((t,i)=>{const l=ORDER.filter(x=>VID[x-1][4]===i),g=l.filter(x=>on('s',x)).length;return`<div><span>${t}</span><u><i style="width:${g/l.length*100}%"></i></u><span>${g}/${l.length}</span></div>`}).join('')};
+const next5=()=>{const l=ORDER.filter(n=>!on('s',n)).slice(0,5);$('snext').innerHTML=l.length?l.map(vrow).join(''):'<li>All planned videos are done.</li>'};
+$('refresh').onclick=next5;
+$('sall').innerHTML=TOP.map((t,i)=>`<details data-t="${i}"><summary>${t}</summary><ul class="vl"></ul></details>`).join('')+'<details data-t="-1"><summary>Not in the daily plan: C++ and Java setup</summary><ul class="vl"></ul></details>';
+$('sall').querySelectorAll('details').forEach(d=>d.ontoggle=()=>{const u=d.querySelector('ul');if(d.open)u.innerHTML=(d.dataset.t<0?SKIP:ORDER.filter(n=>VID[n-1][4]==d.dataset.t)).map(vrow).join('');else u.innerHTML=''});
+
 /* ---------- progress ---------- */
 const key=t=>{const d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
-const progress=()=>{const per={};let m=0;days.forEach(d=>d.items.forEach((x,i)=>{const t=rec[d.id]?.[i]||0;if(t>0){m+=x.m;per[key(t)]=(per[key(t)]||0)+x.m}}));
- const last=today>days.at(-1).date?days.length-1:tix,plan=days.slice(0,last+1).reduce((a,d)=>a+mins(d),0),h=x=>(x/60).toFixed(1).replace('.0','');
+const progress=()=>{const per={};let m=0;days.forEach(d=>d.items.forEach((x,i)=>{const t=rec[d.id]?.[i]||0;if(t>0){m+=x.m;per[key(t)]=(per[key(t)]||0)+x.m}}));VID.forEach((v,i)=>{const t=rec.s?.[i+1]||0;if(t>0){m+=v[2]/90;per[key(t)]=(per[key(t)]||0)+v[2]/90}});
+ const last=today>days.at(-1).date?days.length-1:tix,plan=days.slice(0,last+1).reduce((a,d)=>a+mins(d)+vm(EXTRA[d.id]||[]),0),h=x=>(x/60).toFixed(1).replace('.0','');
  const back=k=>new Date(today.getFullYear(),today.getMonth(),today.getDate()-k);let s=0;for(let k=per[key(today)]?0:1;per[key(back(k))];k++)s++;
  const full=days.filter(d=>cnt(d)===d.items.length).length,open=days.slice(0,Math.max(last,0)).reduce((a,d)=>a+d.items.length-cnt(d),0);
  $('figs').innerHTML=[[h(m)+' h','studied, of '+h(plan)+' h planned by tonight'],[s,s===1?'day in a row':'days in a row'],[full,'of '+days.length+' days fully done'],[open,open===1?'item open from earlier days':'items open from earlier days']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('phb').innerHTML=[1,2,3,4,5].map(p=>{const g=days.filter(d=>d.phase===p),a=g.reduce((s,d)=>s+mins(d),0),b=g.reduce((s,d)=>s+d.items.reduce((q,x,i)=>q+(on(d.id,i)?x.m:0),0),0),c=Math.round(b/a*100);return`<div><span>${PH[p-1][0]}</span><u><i style="width:${c}%"></i></u><span>${c}%</span></div>`}).join('');
  const L=Array.from({length:14},(_,k)=>back(13-k)),mx=Math.max(240,...L.map(d=>per[key(d)]||0));
- $('hist').innerHTML=L.map(d=>{const v=per[key(d)]||0;return`<div title="${fmt(d,{month:'short',day:'numeric'})}: ${hm(v)}"><span>${v?h(v):''}</span><i style="height:${v/mx*110}px"></i><small>${d.getDate()}</small></div>`}).join('')};
-panel();progress();if(gh)sync();else say(keep()?'Saved in this browser only.':'This browser is blocking storage, so ticks may be lost. Turn off private browsing.',!keep());
+ $('hist').innerHTML=L.map(d=>{const v=per[key(d)]||0;return`<div title="${fmt(d,{month:'short',day:'numeric'})}: ${hm(Math.round(v))}"><span>${v?h(v):''}</span><i style="height:${v/mx*110}px"></i><small>${d.getDate()}</small></div>`}).join('')};
+panel();progress();striver();next5();if(gh)sync();else say(keep()?'Saved in this browser only.':'This browser is blocking storage, so ticks may be lost. Turn off private browsing.',!keep());
 
 }
 </script>
